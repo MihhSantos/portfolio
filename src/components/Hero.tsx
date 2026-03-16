@@ -40,12 +40,12 @@ const Hero: React.FC = () => {
       <motion.div 
         animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
         transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E70149]/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none" 
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E70149]/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none will-change-transform" 
       />
       <motion.div 
         animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
         transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#03E5FB]/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none" 
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#03E5FB]/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none will-change-transform" 
       />
 
       <motion.div 
