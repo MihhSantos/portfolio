@@ -1,11 +1,12 @@
 import React from "react";
+import { motion, Variants } from "framer-motion";
 import {
   ExternalLink,
   Github,
   Terminal,
   Package,
-  LucideFileCode2,
-  LucideBookOpen,
+  FileCode2,
+  BookOpen,
 } from "lucide-react";
 import Carry from "../../public/Carry sem fundo.webp";
 import OnNews from "../../public/logoSF.webp";
@@ -16,7 +17,7 @@ const Projects: React.FC = () => {
       title: "Carry AI",
       description:
         "Minha IA personalizada estilo ChatGPT, desenvolvida com tecnologias modernas para oferecer uma experiência conversacional inteligente e intuitiva.",
-      icon: <img src={Carry} width={40} height={40} alt="Carry" />,
+      icon: <img src={Carry} width={40} height={40} alt="Carry" className="drop-shadow-lg" />,
       link: "https://carrybr.vercel.app/",
       github: null,
       technologies: [
@@ -27,30 +28,31 @@ const Projects: React.FC = () => {
         "Prism Themes",
         "Vite",
       ],
-      color: "bg-gray-800",
+      color: "from-gray-800 to-gray-700",
+      glowColor: "rgba(75, 85, 99, 0.4)",
     },
     {
       title: "On News",
       description:
-        "OnNews é uma aplicação web moderna que combina o consumo de notícias em tempo real com interações sociais. Os usuários podem explorar as últimas manchetes, categorizar notícias, curtir, comentar e compartilhar artigos, além de interagir com perfis de outros usuários. O projeto é uma Progressive Web App (PWA), permitindo que seja instalado nativamente em dispositivos móveis e desktops.",
-      icon: <img src={OnNews} width={40} height={40} alt="OnNews" />,
+        "Aplicação web moderna que combina o consumo de notícias em tempo real com interações sociais. É uma Progressive Web App (PWA) instalável nativamente.",
+      icon: <img src={OnNews} width={40} height={40} alt="OnNews" className="drop-shadow-lg" />,
       link: "https://on-news-br.vercel.app/",
       github: "https://github.com/JHOW2004/On-News",
       technologies: [
         "React",
         "TypeScript",
         "Tailwind CSS",
-        "Firebase Firestore",
-        "Firebase Authentication",
+        "Firebase",
         "Vite",
       ],
-      color: "bg-gray-800",
+      color: "from-zinc-800 to-zinc-700",
+      glowColor: "rgba(63, 63, 70, 0.4)",
     },
     {
       title: "StudyFlow",
       description:
-        "Uma plataforma de estudos para organizar seu cronograma de acordo com o tempo disponível e ajudá-lo a estudar com o material que você fornecer, usando geração de flashcards com inteligência artificial.",
-      icon: <LucideBookOpen className="w-8 h-8" />,
+        "Plataforma de estudos para organizar seu cronograma e ajudá-lo a estudar com geração de flashcards com inteligência artificial.",
+      icon: <BookOpen className="w-8 h-8 text-white drop-shadow-lg" />,
       link: "https://study-flow-blue.vercel.app/",
       github: null,
       technologies: [
@@ -58,27 +60,27 @@ const Projects: React.FC = () => {
         "TypeScript",
         "Tailwind CSS",
         "Gemini IA",
-        "Firebase Firestore",
-        "Firebase Authentication",
-        "Vite",
+        "Firebase",
       ],
-      color: "bg-[#2563eb]",
+      color: "from-[#2563eb] to-[#1d4ed8]",
+      glowColor: "rgba(37, 99, 235, 0.4)",
     },
     {
       title: "Carry CLI",
       description:
         "Versão CLI da minha IA para usar diretamente no terminal. Permite interações rápidas e eficientes com a IA através da linha de comando.",
-      icon: <Terminal className="w-8 h-8" />,
+      icon: <Terminal className="w-8 h-8 text-black drop-shadow-lg" />,
       link: null,
       github: "https://github.com/JHOW2004/carry-cli",
       technologies: ["Node.js", "CLI", "JavaScript", "NPM Package"],
-      color: "from-[#03E5FB] to-[#03E5FB]/80",
+      color: "from-[#03E5FB] to-[#02b3c4]",
+      glowColor: "rgba(3, 229, 251, 0.4)",
     },
     {
       title: "Blobfy",
       description:
-        "Biblioteca JavaScript que desenvolvi para transformar qualquer imagem em blob de forma simples e eficiente. Ideal para manipulação de imagens em aplicações web.",
-      icon: <Package className="w-8 h-8" />,
+        "Biblioteca JavaScript para transformar qualquer imagem em blob de forma simples e eficiente. Ideal para manipulação de imagens na web.",
+      icon: <Package className="w-8 h-8 text-white drop-shadow-lg" />,
       link: null,
       github: "https://github.com/JHOW2004/blobfy",
       technologies: [
@@ -87,77 +89,134 @@ const Projects: React.FC = () => {
         "Image Processing",
         "Web APIs",
       ],
-      color: "bg-[#F55501]",
+      color: "from-[#F55501] to-[#c24301]",
+      glowColor: "rgba(245, 85, 1, 0.4)",
     },
-
     {
       title: "J-Code-Essentials",
       description:
-        "JhowSnippets é uma extensão para o Visual Studio Code que oferece uma ampla variedade de trechos de código para aumentar a produtividade dos desenvolvedores. Com esse conjunto de trechos, você pode acelerar o desenvolvimento de projetos em JavaScript, SQL, HTML, CSS e React.",
-      icon: <LucideFileCode2 className="w-8 h-8" />,
+        "Extensão para VS Code que oferece uma ampla variedade de snippets de código para acelerar o desenvolvimento em JS, SQL, HTML, CSS e React.",
+      icon: <FileCode2 className="w-8 h-8 text-white drop-shadow-lg" />,
       link: null,
       github: "https://github.com/JHOW2004/J-Code-Essentials/",
-      technologies: [],
-      color: "bg-[#5100FF]",
+      technologies: ["VS Code API", "Snippets", "JSON"],
+      color: "from-[#5100FF] to-[#3a00b8]",
+      glowColor: "rgba(81, 0, 255, 0.4)",
     },
   ];
 
+  const containerVariants: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.1 },
+    },
+  };
+
+  const itemVariants: Variants = {
+    hidden: { opacity: 0, y: 30 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { type: "spring", stiffness: 100, damping: 20 },
+    },
+  };
+
   return (
-    <section id="projects" className="py-20 bg-black" role="banner">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold text-white mb-4">
+    <section id="projects" className="py-24 bg-background relative overflow-hidden" role="banner">
+      {/* Background decoration */}
+      <motion.div 
+        animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}
+        transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
+        className="absolute top-1/4 left-0 w-[500px] h-[500px] bg-[#E70149]/5 rounded-full blur-[150px] pointer-events-none" 
+      />
+      <motion.div 
+        animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.9, 0.5] }}
+        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 1.5 }}
+        className="absolute bottom-0 right-0 w-[600px] h-[600px] bg-[#03E5FB]/5 rounded-full blur-[150px] pointer-events-none" 
+      />
+
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <motion.div 
+          initial={{ opacity: 0, y: 30 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: "-100px" }}
+          transition={{ duration: 0.8 }}
+          className="text-center mb-20"
+        >
+          <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">
             Meus <span className="text-[#E70149]">Projetos</span>
           </h2>
-          <div className="w-24 h-1 bg-gradient-to-r from-[#E70149] to-[#03E5FB] mx-auto mb-8"></div>
-          <p className="text-white text-lg max-w-3xl mx-auto">
+          <div className="w-24 h-1.5 bg-gradient-to-r from-[#E70149] to-[#03E5FB] mx-auto rounded-full decoration-glow mb-8"></div>
+          <p className="text-gray-400 text-lg max-w-3xl mx-auto leading-relaxed">
             Alguns dos projetos pessoais que desenvolvi, demonstrando minha
             paixão por inovação e tecnologia. Cada projeto representa uma
             solução única para problemas reais.
           </p>
-        </div>
+        </motion.div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div 
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, margin: "-50px" }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-8"
+        >
           {projects.map((project, index) => (
-            <div
+            <motion.div
               key={index}
-              className="bg-gray-900/50 p-8 rounded-xl border border-gray-800 hover:border-[#E70149]/50 transition-all hover:transform hover:scale-105 group"
+              variants={itemVariants}
+              className="glass-card p-8 rounded-3xl border border-white/5 hover:border-white/20 transition-all duration-500 group relative overflow-hidden flex flex-col h-full"
             >
-              <div
-                className={`inline-flex p-4 rounded-xl bg-gradient-to-r ${project.color} mb-6 group-hover:scale-110 transition-transform`}
-              >
-                <div className="text-white">{project.icon}</div>
+              <div 
+                className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-3xl"
+                style={{ background: project.glowColor }}
+              />
+              
+              <div className="flex items-center gap-4 mb-6">
+                <div
+                  className={`flex-shrink-0 inline-flex p-3 rounded-2xl bg-gradient-to-br ${project.color} group-hover:scale-110 group-hover:rotate-3 transition-all duration-500 shadow-lg`}
+                  style={{ boxShadow: `0 10px 25px -5px ${project.glowColor}` }}
+                >
+                  <div className="flex items-center justify-center w-10 h-10">{project.icon}</div>
+                </div>
+                <h3 className="text-2xl font-bold text-white group-hover:text-[#03E5FB] transition-colors duration-300">
+                  {project.title}
+                </h3>
               </div>
-
-              <h3 className="text-2xl font-bold text-white mb-4">
-                {project.title}
-              </h3>
-              <p className="text-gray-300 mb-6 leading-relaxed">
+              
+              <p className="text-gray-400 mb-8 leading-relaxed flex-grow line-clamp-4">
                 {project.description}
               </p>
 
-              <div className="flex flex-wrap gap-2 mb-6">
-                {project.technologies.map((tech, techIndex) => (
+              <div className="flex flex-wrap gap-2 mb-8 content-start h-[100px] overflow-hidden">
+                {project.technologies.slice(0, 5).map((tech, techIndex) => (
                   <span
                     key={techIndex}
-                    className="px-3 py-1 bg-gray-800 text-[#03E5FB] rounded-full text-sm border border-gray-700"
+                    className="px-3 py-1.5 bg-white/5 backdrop-blur-sm text-gray-300 rounded-lg text-xs font-medium border border-white/5 group-hover:border-white/10 transition-colors"
                   >
                     {tech}
                   </span>
                 ))}
+                {project.technologies.length > 5 && (
+                  <span className="px-3 py-1.5 bg-white/5 backdrop-blur-sm text-gray-400 rounded-lg text-xs font-medium border border-white/5">
+                    +{project.technologies.length - 5}
+                  </span>
+                )}
               </div>
 
-              <div className="flex gap-4">
+              <div className="flex gap-4 mt-auto pt-4 border-t border-white/5">
                 {project.link && (
                   <a
                     href={project.link}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Carry"
-                    className="flex items-center px-4 py-2 bg-[#E70149] text-white rounded-lg hover:bg-[#E70149]/80 transition-colors"
+                    aria-label={`Ver projeto ${project.title}`}
+                    className="flex-1 flex items-center justify-center px-4 py-2.5 bg-gradient-to-r from-[#E70149] to-[#c2013d] text-white rounded-xl font-medium hover:shadow-[0_0_20px_rgba(231,1,73,0.4)] transition-all duration-300 relative overflow-hidden group/btn"
                   >
+                    <span className="absolute inset-0 w-full h-full bg-white/20 -translate-x-full skew-x-12 group-hover/btn:animate-[shimmer_1.5s_infinite]"></span>
                     <ExternalLink className="w-4 h-4 mr-2" />
-                    Ver Projeto
+                    <span className="text-sm">Visitar</span>
                   </a>
                 )}
                 {project.github && (
@@ -165,45 +224,60 @@ const Projects: React.FC = () => {
                     href={project.github}
                     target="_blank"
                     rel="noopener noreferrer"
-                    aria-label="Github"
-                    className="flex items-center px-4 py-2 border border-[#03E5FB] text-[#03E5FB] rounded-lg hover:bg-[#03E5FB] hover:text-black transition-colors"
+                    aria-label={`GitHub de ${project.title}`}
+                    className="flex-1 flex items-center justify-center px-4 py-2.5 bg-white/5 hover:bg-white/10 text-white rounded-xl font-medium border border-white/10 hover:border-white/20 transition-all duration-300"
                   >
                     <Github className="w-4 h-4 mr-2" />
-                    GitHub
+                    <span className="text-sm">Código</span>
                   </a>
                 )}
               </div>
-            </div>
+            </motion.div>
           ))}
-        </div>
+        </motion.div>
 
-        <div className="mt-16 text-center">
-          <div className="p-8 rounded-xl border border-gray-800">
-            <h3 className="text-2xl font-bold text-white mb-4">
+        <motion.div 
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, delay: 0.2 }}
+          className="mt-20 relative"
+        >
+          <div className="absolute inset-0 bg-gradient-to-r from-[#E70149] to-[#03E5FB] rounded-3xl blur-md opacity-20"></div>
+          <div className="glass-card p-10 md:p-12 rounded-3xl relative border border-white/10 text-center overflow-hidden">
+            <div className="absolute -top-24 -right-24 w-48 h-48 bg-[#03E5FB]/20 rounded-full blur-[50px] pointer-events-none" />
+            <div className="absolute -bottom-24 -left-24 w-48 h-48 bg-[#E70149]/20 rounded-full blur-[50px] pointer-events-none" />
+            
+            <h3 className="text-3xl font-black text-white mb-6">
               Projetos Empresariais
             </h3>
-            <p className="text-gray-100 mb-6 leading-relaxed">
+            <p className="text-gray-300 mb-10 leading-relaxed max-w-4xl mx-auto text-lg">
               Através da{" "}
-              <span className="text-[#ff0051] font-bold">
+              <span className="text-[#E70149] font-bold">
                 Jhow Technology
               </span>
               , já desenvolvi dezenas de projetos para diversos clientes,
               incluindo webapps, aplicativos mobile, ERPs e páginas estáticas. O
-              maior projeto foi o
-              <span className="text-[#03E5FB] font-semibold"> ALI Academy</span>{" "}
+              maior projeto foi o{" "}
+              <span className="text-[#03E5FB] font-semibold bg-[#03E5FB]/10 px-2 py-0.5 rounded">ALI Academy</span>{" "}
               para o Sebrae.
             </p>
             <div className="flex justify-center">
               <a
                 href="mailto:jonathaspereira673@gmail.com"
-                aria-label="Email"
-                className="px-8 py-3 bg-gradient-to-r from-[#E70149] to-[#03E5FB] text-white rounded-lg font-semibold hover:from-[#E70149]/90 hover:to-[#03E5FB]/90 transition-all transform hover:scale-105"
+                aria-label="Email para contato"
+                className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:border-white/20 overflow-hidden"
               >
-                Vamos conversar sobre seu projeto
+                <span className="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>
+                <span className="absolute inset-0 w-full h-full bg-gradient-to-r from-[#E70149] to-[#03E5FB] opacity-0 group-hover:opacity-100 transition-opacity duration-300"></span>
+                <span className="relative flex items-center gap-2">
+                  Vamos conversar sobre seu projeto
+                  <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                </span>
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
       </div>
     </section>
   );

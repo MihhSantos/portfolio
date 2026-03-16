@@ -73,7 +73,7 @@ const ChatBot: React.FC = () => {
       };
 
       setMessages((prev) => [...prev, botMessage]);
-    } catch (error) {
+    } catch {
       const errorMessage: Message = {
         id: (Date.now() + 1).toString(),
         text: "Desculpe, ocorreu um erro ao processar sua mensagem. Tente novamente mais tarde.",
@@ -96,22 +96,26 @@ const ChatBot: React.FC = () => {
   return (
     <>
       {/* Chat Button */}
-      <button
-        id="IA"
-        aria-label="IA"
-        onClick={() => setIsOpen(true)}
-        className={`fixed bottom-6 right-6 z-50 p-4 bg-gradient-to-r from-[#E70149] to-[#03E5FB] text-white rounded-full shadow-lg hover:shadow-xl transition-all transform hover:scale-110 ${
-          isOpen ? "hidden" : "block"
-        }`}
-      >
-        <MessageCircle size={24} />
-      </button>
+      <div className="fixed bottom-6 right-6 z-50">
+        <div className="absolute inset-0 bg-[#E70149] rounded-full blur-md opacity-40 animate-pulse"></div>
+        <button
+          id="IA"
+          aria-label="IA"
+          onClick={() => setIsOpen(true)}
+          className={`relative p-4 bg-gradient-to-r from-[#E70149] to-[#03E5FB] text-white rounded-full shadow-lg hover:shadow-[0_0_20px_rgba(231,1,73,0.5)] transition-all transform hover:scale-110 ${
+            isOpen ? "hidden" : "block"
+          }`}
+        >
+          <MessageCircle size={24} />
+        </button>
+      </div>
 
       {/* Chat Window */}
       {isOpen && (
-        <div className="fixed bottom-6 right-6 z-50 w-[330px] h-[500px] bg-gray-900 border rounded-xl shadow-2xl flex flex-col">
+        <div className="fixed bottom-6 right-6 z-50 w-[350px] h-[500px] bg-black/80 backdrop-blur-xl border border-white/10 rounded-2xl shadow-[0_0_30px_rgba(3,229,251,0.15)] flex flex-col overflow-hidden">
           {/* Header */}
-          <div className="flex items-center justify-between p-4 bg-gradient-to-r from-[#E70149] to-[#03E5FB] rounded-t-xl">
+          <div className="flex items-center justify-between p-4 border-b border-white/10 bg-white/5 relative overflow-hidden">
+            <div className="absolute inset-0 bg-gradient-to-r from-[#E70149]/10 to-[#03E5FB]/10 pointer-events-none" />
             <div className="flex items-center space-x-3">
               <div className="p-2 bg-white/20 rounded-full">
               
@@ -126,7 +130,7 @@ const ChatBot: React.FC = () => {
               id="IaOpen"
               aria-label="IA Open"
               onClick={() => setIsOpen(false)}
-              className="text-white hover:bg-white/20 p-1 rounded-full transition-colors"
+              className="relative z-10 text-gray-400 hover:text-white hover:bg-white/10 p-1.5 rounded-full transition-colors"
             >
               <X size={20} />
             </button>
@@ -142,10 +146,10 @@ const ChatBot: React.FC = () => {
                 }`}
               >
                 <div
-                  className={`max-w-[80%] p-3 rounded-lg ${
+                  className={`max-w-[80%] p-3 rounded-2xl ${
                     message.isUser
-                      ? "bg-[#E70149] text-white"
-                      : "bg-gray-800 text-gray-100"
+                      ? "bg-gradient-to-br from-[#E70149] to-[#990130] text-white shadow-lg rounded-tr-sm"
+                      : "bg-white/10 backdrop-blur-md text-gray-100 border border-white/5 shadow-lg rounded-tl-sm"
                   }`}
                 >
                   <div className="flex items-start space-x-2">
@@ -206,8 +210,8 @@ const ChatBot: React.FC = () => {
               </div>
             ))}
             {isLoading && (
-              <div className="flex justify-start">
-                <div className="bg-gray-800 text-gray-100 p-3 rounded-lg">
+              <div className="flex justify-start mb-2">
+                <div className="bg-white/10 backdrop-blur-md text-gray-100 border border-white/5 p-3 rounded-2xl rounded-tl-sm shadow-lg">
                   <div className="flex items-center space-x-2">
                     <Bot size={16} className="text-[#03E5FB]" />
                     <div className="flex space-x-1">
@@ -223,24 +227,25 @@ const ChatBot: React.FC = () => {
           </div>
 
           {/* Input */}
-          <div className="p-4 border-t border-gray-700">
+          <div className="p-4 border-t border-white/10 bg-black/40">
             <div className="flex space-x-2">
               <input
                 type="text"
                 value={inputMessage}
                 onChange={(e) => setInputMessage(e.target.value)}
                 onKeyPress={handleKeyPress}
-                placeholder="Digite sua mensagem..."
-                className="flex-1 px-3 py-2 bg-gray-800 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:border-[#03E5FB] focus:outline-none"
+                placeholder="Sua mensagem..."
+                className="flex-1 px-4 py-3 bg-white/5 border border-white/10 rounded-xl text-white placeholder-gray-500 focus:border-[#03E5FB] focus:ring-1 focus:ring-[#03E5FB] focus:outline-none transition-all"
                 disabled={isLoading}
               />
               <button
                 onClick={sendMessage}
                 aria-label="SendMenssage"
                 disabled={!inputMessage.trim() || isLoading}
-                className="px-4 py-2 bg-gradient-to-r from-[#E70149] to-[#03E5FB] text-white rounded-lg hover:from-[#E70149]/90 hover:to-[#03E5FB]/90 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-4 py-2 bg-gradient-to-r from-[#E70149] to-[#c2013d] text-white rounded-xl hover:shadow-[0_0_15px_rgba(231,1,73,0.4)] transition-all disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center relative overflow-hidden group/send"
               >
-                <Send size={16} />
+                <span className="absolute inset-0 w-full h-full bg-white/20 -translate-x-full skew-x-12 group-hover/send:animate-[shimmer_1.5s_infinite]"></span>
+                <Send size={18} className="relative z-10 group-hover/send:translate-x-1 group-hover/send:-translate-y-1 transition-transform" />
               </button>
             </div>
           </div>
