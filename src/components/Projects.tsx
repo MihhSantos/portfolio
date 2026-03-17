@@ -264,8 +264,8 @@ const Projects: React.FC = () => {
             </p>
             <div className="flex justify-center">
               <a
-                href="mailto:jonathaspereira673@gmail.com"
-                aria-label="Email para contato"
+                href="#contact"
+                aria-label="Ir para seção de contato"
                 className="group relative inline-flex items-center justify-center px-8 py-4 font-bold text-white transition-all duration-300 bg-white/5 border border-white/10 rounded-full hover:bg-white/10 hover:border-white/20 overflow-hidden"
               >
                 <span className="absolute inset-0 w-full h-full -mt-1 rounded-lg opacity-30 bg-gradient-to-b from-transparent via-transparent to-black"></span>

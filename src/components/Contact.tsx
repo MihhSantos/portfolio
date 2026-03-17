@@ -1,7 +1,7 @@
 import React from "react";
 import { motion, Variants } from "framer-motion";
 import { Mail, Phone, MapPin, Github, Linkedin, Building } from "lucide-react";
-import Whatsapp from "../../public/whatsapp.webp"
+import Whatsapp from "../../public/whatsapp.webp";
 
 const Contact: React.FC = () => {
   const handleSubmit = (event: React.FormEvent) => {
@@ -10,13 +10,15 @@ const Contact: React.FC = () => {
     const form = event.target as HTMLFormElement;
     const name = (form.elements.namedItem("name") as HTMLInputElement).value;
     const email = (form.elements.namedItem("email") as HTMLInputElement).value;
-    const subject = (form.elements.namedItem("subject") as HTMLInputElement).value;
-    const message = (form.elements.namedItem("message") as HTMLTextAreaElement).value;
+    const subject = (form.elements.namedItem("subject") as HTMLInputElement)
+      .value;
+    const message = (form.elements.namedItem("message") as HTMLTextAreaElement)
+      .value;
 
     const phoneNumber = "5514988168763";
-    const whatsappMessage = `Nome: ${name}\nEmail: ${email}\nAssunto: ${subject}\n\n${message}`;
+    const whatsappMessage = `Olá Jonathas, tudo bem? 🚀\n\nMeu nome é *${name}* e preenchi o formulário no seu portfólio. Gostaria de conversar com você!\n\n*Assunto:* ${subject}\n*Meu Email:* ${email}\n\n*Mensagem:*\n"${message}"\n\nAguardo seu retorno!`;
     const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-      whatsappMessage
+      whatsappMessage,
     )}`;
 
     window.open(whatsappLink, "_blank");
@@ -24,36 +26,46 @@ const Contact: React.FC = () => {
 
   const containerVariants: Variants = {
     hidden: { opacity: 0 },
-    visible: { 
+    visible: {
       opacity: 1,
-      transition: { staggerChildren: 0.2 }
-    }
+      transition: { staggerChildren: 0.2 },
+    },
   };
 
   const itemVariants: Variants = {
     hidden: { opacity: 0, y: 30 },
-    visible: { 
-      opacity: 1, y: 0, 
-      transition: { type: "spring", stiffness: 100, damping: 20 }
-    }
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: { type: "spring", stiffness: 100, damping: 20 },
+    },
   };
 
   return (
-    <section id="contact" className="py-24 bg-background relative overflow-hidden" role="form">
+    <section
+      id="contact"
+      className="py-24 bg-background relative overflow-hidden"
+      role="form"
+    >
       {/* Background decoration */}
-      <motion.div 
+      <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.9, 0.5] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#03E5FB]/10 rounded-full blur-[120px] pointer-events-none" 
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#03E5FB]/10 rounded-full blur-[120px] pointer-events-none"
       />
-      <motion.div 
+      <motion.div
         animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.9, 0.5] }}
-        transition={{ duration: 11, repeat: Infinity, ease: "easeInOut", delay: 2 }}
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#E70149]/10 rounded-full blur-[120px] pointer-events-none" 
+        transition={{
+          duration: 11,
+          repeat: Infinity,
+          ease: "easeInOut",
+          delay: 2,
+        }}
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#E70149]/10 rounded-full blur-[120px] pointer-events-none"
       />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -73,7 +85,7 @@ const Contact: React.FC = () => {
           </p>
         </motion.div>
 
-        <motion.div 
+        <motion.div
           variants={containerVariants}
           initial="hidden"
           whileInView="visible"
@@ -84,7 +96,7 @@ const Contact: React.FC = () => {
           <motion.div variants={itemVariants} className="space-y-8">
             <div className="glass-card p-8 md:p-10 rounded-3xl border border-white/5 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#03E5FB]/10 rounded-full blur-[80px] group-hover:bg-[#03E5FB]/20 transition-colors duration-500 pointer-events-none" />
-              
+
               <h3 className="text-2xl font-bold text-white mb-8 tracking-wide">
                 Informações de Contato
               </h3>
@@ -95,7 +107,9 @@ const Contact: React.FC = () => {
                     <Mail size={24} />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">Email</h4>
+                    <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
+                      Email
+                    </h4>
                     <a
                       href="mailto:jonathaspereira673@gmail.com"
                       aria-label="Email"
@@ -111,7 +125,9 @@ const Contact: React.FC = () => {
                     <Phone size={24} />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">Telefone</h4>
+                    <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
+                      Telefone
+                    </h4>
                     <a
                       href="tel:+5514988168763"
                       aria-label="Telefone"
@@ -127,8 +143,12 @@ const Contact: React.FC = () => {
                     <MapPin size={24} />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">Localização</h4>
-                    <p className="text-white font-medium">Bauru, São Paulo - Brasil</p>
+                    <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
+                      Localização
+                    </h4>
+                    <p className="text-white font-medium">
+                      Bauru, São Paulo - Brasil
+                    </p>
                   </div>
                 </div>
 
@@ -137,7 +157,9 @@ const Contact: React.FC = () => {
                     <Building size={24} />
                   </div>
                   <div>
-                    <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">Empresa</h4>
+                    <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
+                      Empresa
+                    </h4>
                     <p className="text-white font-medium">Jhow Technology</p>
                   </div>
                 </div>
@@ -172,10 +194,16 @@ const Contact: React.FC = () => {
 
             <div className="glass-card p-8 rounded-3xl border border-[#03E5FB]/20 bg-gradient-to-br from-[#03E5FB]/5 to-transparent relative overflow-hidden group">
               <div className="absolute inset-0 bg-gradient-to-r from-[#03E5FB]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <h3 className="text-2xl font-bold text-white mb-4 relative z-10">Jhow Technology</h3>
+              <h3 className="text-2xl font-bold text-white mb-4 relative z-10">
+                Jhow Technology
+              </h3>
               <p className="text-gray-300 mb-6 leading-relaxed relative z-10">
                 Minha empresa onde criamos diversos sistemas. Já tivemos dezenas
-                de clientes, sendo o maior deles o Sebrae no projeto <span className="text-[#03E5FB] font-semibold">ALI Academy</span>.
+                de clientes, sendo o maior deles o Sebrae no projeto{" "}
+                <span className="text-[#03E5FB] font-semibold">
+                  ALI Academy
+                </span>
+                .
               </p>
               <div className="bg-black/40 backdrop-blur-sm p-5 rounded-2xl border border-white/5 relative z-10">
                 <p className="text-sm font-medium text-gray-300 leading-relaxed border-l-2 border-[#E70149] pl-4">
@@ -187,14 +215,23 @@ const Contact: React.FC = () => {
           </motion.div>
 
           {/* Contact Form */}
-          <motion.div variants={itemVariants} className="glass-card p-8 md:p-10 rounded-3xl border border-white/5 relative overflow-hidden h-max">
+          <motion.div
+            variants={itemVariants}
+            className="glass-card p-8 md:p-10 rounded-3xl border border-white/5 relative overflow-hidden h-max"
+          >
             <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#E70149]/10 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="flex flex-row justify-center items-center mb-10 relative z-10">
               <h3 className="text-2xl md:text-3xl font-bold text-white">
                 Envie uma Mensagem
               </h3>
-              <img src={Whatsapp} width={40} height={40} className="ml-4 drop-shadow-lg" alt="WhatsApp"/>
+              <img
+                src={Whatsapp}
+                width={40}
+                height={40}
+                className="ml-4 drop-shadow-lg"
+                alt="WhatsApp"
+              />
             </div>
 
             <form className="space-y-6 relative z-10" onSubmit={handleSubmit}>
@@ -275,7 +312,20 @@ const Contact: React.FC = () => {
                 <span className="absolute inset-0 w-full h-full bg-white/20 -translate-x-full skew-x-12 group-hover/btn:animate-[shimmer_1.5s_infinite]"></span>
                 <span className="relative z-10 flex items-center justify-center gap-2">
                   Enviar Mensagem no WhatsApp
-                  <svg className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
+                  <svg
+                    className="w-5 h-5 group-hover/btn:translate-x-1 transition-transform"
+                    fill="none"
+                    stroke="currentColor"
+                    viewBox="0 0 24 24"
+                    xmlns="http://www.w3.org/2000/svg"
+                  >
+                    <path
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      strokeWidth="2"
+                      d="M14 5l7 7m0 0l-7 7m7-7H3"
+                    ></path>
+                  </svg>
                 </span>
               </button>
             </form>

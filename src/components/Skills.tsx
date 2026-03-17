@@ -1,71 +1,276 @@
-import React from 'react';
-import { motion, Variants } from 'framer-motion';
+import React from "react";
+import { motion, Variants } from "framer-motion";
 
 const Skills: React.FC = () => {
   const skillCategories = [
     {
       title: "Linguagens de Programação",
       skills: [
-        { name: "C", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg" },
-        { name: "C++", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg" },
-        { name: "C#", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg" },
-        { name: "Java", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg" },
-        { name: "JavaScript", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg" },
-        { name: "TypeScript", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg" },
-        { name: "PHP", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg" },
-        { name: "Python", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg" },
-        { name: "Ruby", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/ruby/ruby-original.svg" },
-        { name: "Swift", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/swift/swift-original.svg" },
-        { name: "Kotlin", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg" },
-        { name: "Objective-C", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/objectivec/objectivec-plain.svg" }
-      ]
+        {
+          name: "C",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/c/c-original.svg",
+        },
+        {
+          name: "C++",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/cplusplus/cplusplus-original.svg",
+        },
+        {
+          name: "C#",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/csharp/csharp-original.svg",
+        },
+        {
+          name: "Java",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/java/java-original.svg",
+        },
+        {
+          name: "JavaScript",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/javascript/javascript-original.svg",
+        },
+        {
+          name: "TypeScript",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/typescript/typescript-original.svg",
+        },
+        {
+          name: "PHP",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/php/php-original.svg",
+        },
+        {
+          name: "Python",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/python/python-original.svg",
+        },
+        {
+          name: "Ruby",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/ruby/ruby-original.svg",
+        },
+        {
+          name: "Swift",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/swift/swift-original.svg",
+        },
+        {
+          name: "Kotlin",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/kotlin/kotlin-original.svg",
+        },
+        {
+          name: "Objective-C",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/objectivec/objectivec-plain.svg",
+        },
+      ],
     },
     {
       title: "Frameworks e Bibliotecas",
       skills: [
-        { name: "React", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg" },
-        { name: "Next.js", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg" },
-        { name: "Vue.js", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/vuejs/vuejs-original-wordmark.svg" },
-        { name: "Angular", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/angularjs/angularjs-original.svg" },
-        { name: "Node.js", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg" },
-        { name: "Express", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original-wordmark.svg" },
-        { name: "GraphQL", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/graphql/graphql-plain-wordmark.svg" },
-        { name: "Redux", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/redux/redux-original.svg" },
-        { name: "Tailwind", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg" },
-        { name: "Bootstrap", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg" },
-        { name: "Spring", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/spring/spring-original.svg" },
-        { name: "Django", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/django/django-plain.svg" },
-        { name: ".NET", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/dot-net/dot-net-original-wordmark.svg" },
-        { name: "Pandas", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/pandas/pandas-original.svg" }
-      ]
+        {
+          name: "React",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original-wordmark.svg",
+        },
+        {
+          name: "React Native",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/react/react-original.svg",
+        },
+        {
+          name: "Expo",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/expo/expo-original-wordmark.svg",
+        },
+        {
+          name: "Next.js",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/nextjs/nextjs-original.svg",
+        },
+        {
+          name: "Vue.js",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/vuejs/vuejs-original-wordmark.svg",
+        },
+        {
+          name: "Angular",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/angularjs/angularjs-original.svg",
+        },
+        {
+          name: "Node.js",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/nodejs/nodejs-original-wordmark.svg",
+        },
+        {
+          name: "NestJS",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/nestjs/nestjs-original.svg",
+        },
+        {
+          name: "Express",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/express/express-original-wordmark.svg",
+        },
+        {
+          name: "GraphQL",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/graphql/graphql-plain-wordmark.svg",
+        },
+        {
+          name: "Prisma",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/prisma/prisma-original.svg",
+        },
+        {
+          name: "Sequelize",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/sequelize/sequelize-original.svg",
+        },
+        {
+          name: "Laravel",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/laravel/laravel-original.svg",
+        },
+        {
+          name: "Redux",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/redux/redux-original.svg",
+        },
+        {
+          name: "Tailwind",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/tailwindcss/tailwindcss-original.svg",
+        },
+        {
+          name: "Chakra UI",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/chakraui/chakraui-original.svg",
+        },
+        {
+          name: "Zustand",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/zustand/zustand-original.svg",
+        },
+        {
+          name: "Bootstrap",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/bootstrap/bootstrap-plain-wordmark.svg",
+        },
+        {
+          name: "Vite",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/vitejs/vitejs-original.svg",
+        },
+        {
+          name: "Spring",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/spring/spring-original.svg",
+        },
+        {
+          name: "Django",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/django/django-plain.svg",
+        },
+        {
+          name: "FastAPI",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/fastapi/fastapi-original.svg",
+        },
+        {
+          name: "Flask",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/flask/flask-original.svg",
+        },
+        {
+          name: ".NET",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/dot-net/dot-net-original-wordmark.svg",
+        },
+        {
+          name: "Pandas",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/pandas/pandas-original.svg",
+        },
+      ],
     },
     {
       title: "Bancos de Dados",
       skills: [
-        { name: "PostgreSQL", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg" },
-        { name: "MySQL", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg" },
-        { name: "MongoDB", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg" },
-        { name: "Oracle", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg" },
-        { name: "SQL Server", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/microsoftsqlserver/microsoftsqlserver-plain.svg" },
-        { name: "SQLite", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlite/sqlite-original.svg" },
-        { name: "Redis", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg" },
-      ]
+        {
+          name: "PostgreSQL",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/postgresql/postgresql-original-wordmark.svg",
+        },
+        {
+          name: "MySQL",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/mysql/mysql-original-wordmark.svg",
+        },
+        {
+          name: "MongoDB",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/mongodb/mongodb-original-wordmark.svg",
+        },
+        {
+          name: "Oracle",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/oracle/oracle-original.svg",
+        },
+        {
+          name: "SQL Server",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/microsoftsqlserver/microsoftsqlserver-plain.svg",
+        },
+        {
+          name: "SQLite",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/sqlite/sqlite-original.svg",
+        },
+        {
+          name: "Redis",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/redis/redis-original.svg",
+        },
+        {
+          name: "Supabase",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/supabase/supabase-original.svg",
+        },
+      ],
     },
     {
       title: "Outras Tecnologias",
       skills: [
-        { name: "AWS", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg" },
-        { name: "Google Cloud", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg" },
-        { name: "Azure", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/azure/azure-original.svg" },
-        { name: "Docker", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg" },
-        { name: "Git", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg" },
-        { name: "Firebase", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/firebase/firebase-plain.svg" },
-        { name: "Jenkins", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/jenkins/jenkins-original.svg" },
-        { name: "Jest", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/jest/jest-plain.svg" },
-        { name: "Figma", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/figma/figma-original.svg" },
-        { name: "Heroku", icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/heroku/heroku-original.svg" }
-      ]
-    }
+        {
+          name: "AWS",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/amazonwebservices/amazonwebservices-original-wordmark.svg",
+        },
+        {
+          name: "Google Cloud",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/googlecloud/googlecloud-original.svg",
+        },
+        {
+          name: "Azure",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/azure/azure-original.svg",
+        },
+        {
+          name: "Azure DevOps",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/azuredevops/azuredevops-original.svg",
+        },
+        {
+          name: "Docker",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/docker/docker-original-wordmark.svg",
+        },
+        {
+          name: "Kubernetes",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/kubernetes/kubernetes-plain.svg",
+        },
+        {
+          name: "Git",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/git/git-original.svg",
+        },
+        {
+          name: "Firebase",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/firebase/firebase-plain.svg",
+        },
+        {
+          name: "Vercel",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/vercel/vercel-original.svg",
+        },
+        {
+          name: "WordPress",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/wordpress/wordpress-plain.svg",
+        },
+        {
+          name: "Cloudflare",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/cloudflare/cloudflare-original.svg",
+        },
+        {
+          name: "Jenkins",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/jenkins/jenkins-original.svg",
+        },
+        {
+          name: "Jest",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/jest/jest-plain.svg",
+        },
+        {
+          name: "Figma",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/figma/figma-original.svg",
+        },
+        {
+          name: "Heroku",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/heroku/heroku-original.svg",
+        },
+        {
+          name: "Ngrok",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/ngrok/ngrok-original.svg",
+        },
+        {
+          name: "Swagger",
+          icon: "https://raw.githubusercontent.com/devicons/devicon/master/icons/swagger/swagger-original.svg",
+        },
+      ],
+    },
   ];
 
   const containerVariants: Variants = {
@@ -87,13 +292,16 @@ const Skills: React.FC = () => {
   };
 
   return (
-    <section id="skills" className="relative py-24 bg-surface/30 overflow-hidden">
+    <section
+      id="skills"
+      className="relative py-24 bg-surface/30 overflow-hidden"
+    >
       {/* Background decoration */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-[#03E5FB]/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#E70149]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, y: 30 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-100px" }}
@@ -101,23 +309,28 @@ const Skills: React.FC = () => {
           className="text-center mb-20"
         >
           <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">
-            Minhas <span className="bg-gradient-to-r from-[#E70149] to-[#03E5FB] bg-clip-text text-transparent">Habilidades</span>
+            Minhas{" "}
+            <span className="bg-gradient-to-r from-[#E70149] to-[#03E5FB] bg-clip-text text-transparent">
+              Habilidades
+            </span>
           </h2>
           <div className="w-24 h-1.5 bg-gradient-to-r from-[#E70149] to-[#03E5FB] mx-auto rounded-full decoration-glow"></div>
         </motion.div>
 
         <div className="space-y-16">
           {skillCategories.map((category, categoryIndex) => (
-            <motion.div 
-              key={categoryIndex} 
+            <motion.div
+              key={categoryIndex}
               initial={{ opacity: 0, y: 30 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-100px" }}
               transition={{ duration: 0.6 }}
               className="glass-card rounded-3xl p-8 lg:p-12 border border-white/5"
             >
-              <h3 className="text-2xl font-bold text-white mb-10 text-center tracking-wide">{category.title}</h3>
-              <motion.div 
+              <h3 className="text-2xl font-bold text-white mb-10 text-center tracking-wide">
+                {category.title}
+              </h3>
+              <motion.div
                 variants={containerVariants}
                 initial="hidden"
                 whileInView="visible"
@@ -152,7 +365,7 @@ const Skills: React.FC = () => {
           ))}
         </div>
 
-        <motion.div 
+        <motion.div
           initial={{ opacity: 0, scale: 0.95 }}
           whileInView={{ opacity: 1, scale: 1 }}
           viewport={{ once: true }}
@@ -172,7 +385,9 @@ const Skills: React.FC = () => {
             </div>
             <div className="bg-white/5 backdrop-blur-sm p-8 rounded-2xl border border-white/10 hover:border-white/20 transition-colors">
               <h4 className="text-xl font-bold text-white mb-3">Espanhol</h4>
-              <p className="text-[#03E5FB] text-lg font-medium">Intermediário</p>
+              <p className="text-[#03E5FB] text-lg font-medium">
+                Intermediário
+              </p>
             </div>
           </div>
         </motion.div>
