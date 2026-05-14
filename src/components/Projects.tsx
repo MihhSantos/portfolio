@@ -18,7 +18,7 @@ const Projects: React.FC = () => {
       description:
         "Minha IA personalizada estilo ChatGPT, desenvolvida com tecnologias modernas para oferecer uma experiência conversacional inteligente e intuitiva.",
       icon: <img src={Carry} width={40} height={40} alt="Carry" className="drop-shadow-lg" />,
-      link: "https://carrybr.vercel.app/",
+      link: "https://carry-br.jhowtech.com.br/",
       github: null,
       technologies: [
         "React",
@@ -36,7 +36,7 @@ const Projects: React.FC = () => {
       description:
         "Aplicação web moderna que combina o consumo de notícias em tempo real com interações sociais. É uma Progressive Web App (PWA) instalável nativamente.",
       icon: <img src={OnNews} width={40} height={40} alt="OnNews" className="drop-shadow-lg" />,
-      link: "https://on-news-br.vercel.app/",
+      link: "https://on-news-br.jhowtech.com.br/",
       github: "https://github.com/JHOW2004/On-News",
       technologies: [
         "React",
