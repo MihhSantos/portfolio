@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://jonathas-pereira-goncalves.vercel.app/sitemap.xml
+Sitemap: https://www.jhowtech.com.br/sitemap.xml
