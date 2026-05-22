@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, Variants } from "framer-motion";
+import ProjectsBackground from "./ProjectsBackground";
 import {
   ExternalLink,
   Github,
@@ -124,6 +125,8 @@ const Projects: React.FC = () => {
 
   return (
     <section id="projects" className="py-24 bg-background relative overflow-hidden" role="banner">
+      {/* Dynamic soft floating bokeh background */}
+      <ProjectsBackground />
       {/* Background decoration */}
       <motion.div 
         animate={{ scale: [1, 1.1, 1], opacity: [0.5, 0.8, 0.5] }}

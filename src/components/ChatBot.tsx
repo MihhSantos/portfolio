@@ -12,6 +12,7 @@ interface Message {
 
 const ChatBot: React.FC = () => {
   const [isOpen, setIsOpen] = useState(false);
+  const [showButton, setShowButton] = useState(true);
   const [messages, setMessages] = useState<Message[]>([
     {
       id: "1",
@@ -31,6 +32,25 @@ const ChatBot: React.FC = () => {
   useEffect(() => {
     scrollToBottom();
   }, [messages]);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const isMobile = window.innerWidth < 768; // md breakpoint is 768px
+      if (isMobile) {
+        setShowButton(window.scrollY > 50);
+      } else {
+        setShowButton(true);
+      }
+    };
+
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    window.addEventListener("resize", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      window.removeEventListener("resize", handleScroll);
+    };
+  }, []);
 
   const sendMessage = async () => {
     if (!inputMessage.trim() || isLoading) return;
@@ -96,19 +116,19 @@ const ChatBot: React.FC = () => {
   return (
     <>
       {/* Chat Button */}
-      <div className="fixed bottom-6 right-6 z-50">
-        <div className="absolute inset-0 bg-[#E70149] rounded-full blur-md opacity-40 animate-pulse"></div>
-        <button
-          id="IA"
-          aria-label="IA"
-          onClick={() => setIsOpen(true)}
-          className={`relative p-4 bg-gradient-to-r from-[#E70149] to-[#03E5FB] text-white rounded-full shadow-lg hover:shadow-[0_0_20px_rgba(231,1,73,0.5)] transition-all transform hover:scale-110 ${
-            isOpen ? "hidden" : "block"
-          }`}
-        >
-          <MessageCircle size={24} />
-        </button>
-      </div>
+      {!isOpen && showButton && (
+        <div className="fixed bottom-6 right-6 z-50">
+          <div className="absolute inset-0 bg-[#E70149] rounded-full blur-md opacity-40 animate-pulse"></div>
+          <button
+            id="IA"
+            aria-label="IA"
+            onClick={() => setIsOpen(true)}
+            className="relative p-4 bg-gradient-to-r from-[#E70149] to-[#03E5FB] text-white rounded-full shadow-lg hover:shadow-[0_0_20px_rgba(231,1,73,0.5)] transition-all transform hover:scale-110"
+          >
+            <MessageCircle size={24} />
+          </button>
+        </div>
+      )}
 
       {/* Chat Window */}
       {isOpen && (

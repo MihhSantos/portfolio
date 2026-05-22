@@ -64,6 +64,8 @@ const Contact: React.FC = () => {
         className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#E70149]/10 rounded-full blur-[120px] pointer-events-none"
       />
 
+
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -97,70 +99,70 @@ const Contact: React.FC = () => {
             <div className="glass-card p-8 md:p-10 rounded-3xl border border-white/5 relative overflow-hidden group">
               <div className="absolute top-0 right-0 w-64 h-64 bg-[#03E5FB]/10 rounded-full blur-[80px] group-hover:bg-[#03E5FB]/20 transition-colors duration-500 pointer-events-none" />
 
-              <h3 className="text-2xl font-bold text-white mb-8 tracking-wide">
+              <h3 className="text-2xl font-bold text-white mb-8 tracking-wide relative z-10">
                 Informações de Contato
               </h3>
 
               <div className="space-y-8 relative z-10">
-                <div className="flex items-center gap-6 group/item hover:translate-x-2 transition-transform duration-300">
-                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/10 text-[#03E5FB] group-hover/item:border-[#03E5FB]/50 group-hover/item:shadow-[0_0_15px_rgba(3,229,251,0.3)] transition-all">
+                <div className="flex items-center gap-4 sm:gap-6 group/item hover:translate-x-2 transition-transform duration-300">
+                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#03E5FB] group-hover/item:border-[#03E5FB]/50 group-hover/item:shadow-[0_0_15px_rgba(3,229,251,0.3)] transition-all">
                     <Mail size={24} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
                       Email
                     </h4>
                     <a
                       href="mailto:jonathaspereira673@gmail.com"
                       aria-label="Email"
-                      className="text-white font-medium hover:text-[#03E5FB] transition-colors"
+                      className="text-white font-medium hover:text-[#03E5FB] transition-colors break-all text-sm sm:text-base"
                     >
                       jonathaspereira673@gmail.com
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-6 group/item hover:translate-x-2 transition-transform duration-300">
-                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/10 text-[#25D366] group-hover/item:border-[#25D366]/50 group-hover/item:shadow-[0_0_15px_rgba(37,211,102,0.3)] transition-all">
+                <div className="flex items-center gap-4 sm:gap-6 group/item hover:translate-x-2 transition-transform duration-300">
+                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#25D366] group-hover/item:border-[#25D366]/50 group-hover/item:shadow-[0_0_15px_rgba(37,211,102,0.3)] transition-all">
                     <Phone size={24} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
                       Telefone
                     </h4>
                     <a
                       href="tel:+5514988168763"
                       aria-label="Telefone"
-                      className="text-white font-medium hover:text-[#25D366] transition-colors"
+                      className="text-white font-medium hover:text-[#25D366] transition-colors text-sm sm:text-base"
                     >
                       +55 14 988168763
                     </a>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-6 group/item hover:translate-x-2 transition-transform duration-300">
-                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/10 text-[#E70149] group-hover/item:border-[#E70149]/50 group-hover/item:shadow-[0_0_15px_rgba(231,1,73,0.3)] transition-all">
+                <div className="flex items-center gap-4 sm:gap-6 group/item hover:translate-x-2 transition-transform duration-300">
+                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#E70149] group-hover/item:border-[#E70149]/50 group-hover/item:shadow-[0_0_15px_rgba(231,1,73,0.3)] transition-all">
                     <MapPin size={24} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
                       Localização
                     </h4>
-                    <p className="text-white font-medium">
+                    <p className="text-white font-medium text-sm sm:text-base">
                       Bauru, São Paulo - Brasil
                     </p>
                   </div>
                 </div>
 
-                <div className="flex items-center gap-6 group/item hover:translate-x-2 transition-transform duration-300">
-                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex items-center justify-center border border-white/10 text-[#A855F7] group-hover/item:border-[#A855F7]/50 group-hover/item:shadow-[0_0_15px_rgba(168,85,247,0.3)] transition-all">
+                <div className="flex items-center gap-4 sm:gap-6 group/item hover:translate-x-2 transition-transform duration-300">
+                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#A855F7] group-hover/item:border-[#A855F7]/50 group-hover/item:shadow-[0_0_15px_rgba(168,85,247,0.3)] transition-all">
                     <Building size={24} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
                       Empresa
                     </h4>
-                    <p className="text-white font-medium">Jhow Technology</p>
+                    <p className="text-white font-medium text-sm sm:text-base">Jhow Technology</p>
                   </div>
                 </div>
               </div>

@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Github, Linkedin, Mail, Phone } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
 import Logo from "../../public/logo-jhow.webp";
 
 interface HeaderProps {
@@ -36,10 +35,7 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
   };
 
   return (
-    <motion.header 
-      initial={{ y: -100 }}
-      animate={{ y: 0 }}
-      transition={{ type: 'spring', stiffness: 100, damping: 20 }}
+    <header 
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled ? 'py-4' : 'py-6'
       }`}
@@ -101,47 +97,43 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
         </div>
 
         {/* Mobile Navigation */}
-        <AnimatePresence>
-          {isMenuOpen && (
-            <motion.div 
-              initial={{ opacity: 0, y: -20, scale: 0.95 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: -20, scale: 0.95 }}
-              transition={{ duration: 0.2 }}
-              className="md:hidden absolute top-20 left-4 right-4 glass-card rounded-2xl p-6 shadow-2xl overflow-hidden"
-            >
-              <nav className="flex flex-col space-y-2">
-                {navItems.map((item) => (
-                  <button 
-                    key={item.id}
-                    aria-label={`Ir para a seção ${item.label}`} 
-                    onClick={() => scrollToSection(item.id)} 
-                    className="w-full text-left px-4 py-3 text-gray-200 hover:text-white hover:bg-white/10 rounded-xl transition-all font-medium"
-                  >
-                    {item.label}
-                  </button>
-                ))}
-              </nav>
-              
-              <div className="flex justify-center items-center space-x-6 mt-6 pt-6 border-t border-white/10">
-                <a href="https://github.com/JHOW2004" target="_blank" aria-label="GitHub" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
-                  <Github size={24} />
-                </a>
-                <a href="https://www.linkedin.com/in/jonathas-pereira-gon%C3%A7alves-abb045211" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#0A66C2] transition-colors">
-                  <Linkedin size={24} />
-                </a>
-                <a href="mailto:jonathaspereira673@gmail.com" aria-label="Email" className="text-gray-400 hover:text-[#EA4335] transition-colors">
-                  <Mail size={24} />
-                </a>
-                <a href="tel:+5514988168763" aria-label="Telefone" className="text-gray-400 hover:text-[#34A853] transition-colors">
-                  <Phone size={24} />
-                </a>
-              </div>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        <div 
+          className={`md:hidden absolute top-20 left-4 right-4 glass-card rounded-2xl p-6 shadow-2xl overflow-hidden transition-all duration-200 transform origin-top ${
+            isMenuOpen 
+              ? 'opacity-100 translate-y-0 scale-100 pointer-events-auto' 
+              : 'opacity-0 -translate-y-4 scale-95 pointer-events-none'
+          }`}
+        >
+          <nav className="flex flex-col space-y-2">
+            {navItems.map((item) => (
+              <button 
+                key={item.id}
+                aria-label={`Ir para a seção ${item.label}`} 
+                onClick={() => scrollToSection(item.id)} 
+                className="w-full text-left px-4 py-3 text-gray-200 hover:text-white hover:bg-white/10 rounded-xl transition-all font-medium"
+              >
+                {item.label}
+              </button>
+            ))}
+          </nav>
+          
+          <div className="flex justify-center items-center space-x-6 mt-6 pt-6 border-t border-white/10">
+            <a href="https://github.com/JHOW2004" target="_blank" aria-label="GitHub" rel="noopener noreferrer" className="text-gray-400 hover:text-white transition-colors">
+              <Github size={24} />
+            </a>
+            <a href="https://www.linkedin.com/in/jonathas-pereira-gon%C3%A7alves-abb045211" aria-label="LinkedIn" target="_blank" rel="noopener noreferrer" className="text-gray-400 hover:text-[#0A66C2] transition-colors">
+              <Linkedin size={24} />
+            </a>
+            <a href="mailto:jonathaspereira673@gmail.com" aria-label="Email" className="text-gray-400 hover:text-[#EA4335] transition-colors">
+              <Mail size={24} />
+            </a>
+            <a href="tel:+5514988168763" aria-label="Telefone" className="text-gray-400 hover:text-[#34A853] transition-colors">
+              <Phone size={24} />
+            </a>
+          </div>
+        </div>
       </div>
-    </motion.header>
+    </header>
   );
 };
 

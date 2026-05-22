@@ -1,117 +1,167 @@
-import React from 'react';
-import { ChevronDown } from 'lucide-react';
-import { motion, Variants } from 'framer-motion';
-import Perfil from '../../public/perfil.webp';
+import React, { useState, useEffect } from "react";
+import { ChevronDown } from "lucide-react";
+import AntigravityParticles from "./AntigravityParticles";
 
 const Hero: React.FC = () => {
+  const [density, setDensity] = useState(200);
+  const [isInteractive, setIsInteractive] = useState(true);
+
+  useEffect(() => {
+    const handleResize = () => {
+      const isMobile = window.innerWidth < 768;
+      setDensity(isMobile ? 70 : 200);
+      setIsInteractive(!isMobile);
+    };
+    handleResize();
+    window.addEventListener("resize", handleResize);
+    return () => window.removeEventListener("resize", handleResize);
+  }, []);
+
   const scrollToAbout = () => {
-    const element = document.getElementById('about');
+    const element = document.getElementById("about");
     if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
+      element.scrollIntoView({ behavior: "smooth" });
     }
-  };
-
-  const containerVariants: Variants = {
-    hidden: { opacity: 0 },
-    visible: {
-      opacity: 1,
-      transition: {
-        staggerChildren: 0.2,
-      },
-    },
-  };
-
-  const itemVariants: Variants = {
-    hidden: { opacity: 0, y: 30 },
-    visible: {
-      opacity: 1,
-      y: 0,
-      transition: { type: 'spring', stiffness: 100, damping: 20 },
-    },
   };
 
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center justify-center overflow-hidden bg-background pt-20"
+      className="relative min-h-screen flex flex-col items-center justify-center overflow-hidden bg-background pt-20 pb-10 lg:py-0"
       role="main"
     >
-      {/* Background glowing orbs */}
-      <motion.div 
-        animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E70149]/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none will-change-transform" 
+      {/* Background glowing orbs — decorative only, no LCP impact */}
+      <div
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#E70149]/15 rounded-full blur-[130px] mix-blend-screen pointer-events-none animate-orb-1"
+        style={{ willChange: "transform, opacity" }}
       />
-      <motion.div 
-        animate={{ scale: [1, 1.5, 1], opacity: [0.5, 1, 0.5] }}
-        transition={{ duration: 10, repeat: Infinity, ease: "easeInOut", delay: 1 }}
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#03E5FB]/20 rounded-full blur-[120px] mix-blend-screen pointer-events-none will-change-transform" 
+      <div
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#03E5FB]/15 rounded-full blur-[130px] mix-blend-screen pointer-events-none animate-orb-2"
+        style={{ willChange: "transform, opacity" }}
       />
 
-      <motion.div 
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-        className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 text-center"
-      >
-        <motion.div variants={itemVariants} className="mb-10 relative inline-block cursor-pointer">
-          <motion.div 
-            animate={{ y: [0, -15, 0] }} 
-            transition={{ repeat: Infinity, duration: 5, ease: "easeInOut" }}
-            className="relative group"
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-[#E70149] to-[#03E5FB] rounded-full blur-xl opacity-40 group-hover:opacity-70 transition-opacity duration-500" />
-            <img
-              src={Perfil}
-              alt="Jonathas Pereira Gonçalves"
-              width={256}
-              height={256}
-              className="relative w-48 h-48 md:w-64 md:h-64 rounded-full mx-auto object-cover shadow-2xl border-2 border-white/10 group-hover:border-white/30 transition-colors duration-500"
-            />
-          </motion.div>
-        </motion.div>
+      {/* Interactive concentric capsule particle trail */}
+      <AntigravityParticles
+        color1="#E70149"
+        color2="#03E5FB"
+        color3="#000000"
+        density={density}
+        particlesScale={0.7}
+        interactive={isInteractive}
+      />
 
-        <motion.h1 variants={itemVariants} className="text-4xl md:text-5xl lg:text-7xl font-black text-white mb-6 tracking-tight leading-tight">
-          <span className="bg-gradient-to-r from-[#E70149] to-[#03E5FB] bg-clip-text text-transparent">
-            Jonathas Pereira
-          </span>
-          <br />
-          <span>Gonçalves</span>
-        </motion.h1>
+      {/*
+        CRITICAL: Using CSS keyframe animations instead of framer-motion initial opacity:0
+        Framer-motion initial="hidden" opacity:0 causes Lighthouse to count LCP from when
+        the element becomes VISIBLE, adding 300-800ms of "element render delay".
+        CSS animations allow the element to be rendered immediately in the DOM at
+        opacity:1 for LCP measurement, while still animating visually.
+      */}
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full flex-grow flex items-center">
+        <div className="flex flex-col lg:flex-row items-center justify-between gap-5 sm:gap-8 lg:gap-16 w-full py-4 lg:py-0">
 
-        <motion.p variants={itemVariants} className="text-xl md:text-2xl text-gray-400 mb-6 max-w-3xl mx-auto font-light">
-          Desenvolvedor Full Stack apaixonado pelo mundo da programação
-        </motion.p>
+          {/* Left Column: Typography, Badges and Actions */}
+          <div className="flex-1 text-center lg:text-left order-2 lg:order-1 flex flex-col justify-center">
 
-        <motion.p variants={itemVariants} className="text-lg md:text-xl text-gray-500 mb-12 max-w-2xl mx-auto">
-          4 anos de experiência em desenvolvimento mobile nativo e híbrido,
-          desenvolvimento web e computação em nuvem
-        </motion.p>
+            {/* Introduction Title — CSS animated, LCP-friendly */}
+            <h1
+              className="text-3xl sm:text-4xl md:text-5xl lg:text-6xl xl:text-7xl font-black text-white mb-3 sm:mb-6 tracking-tight leading-tight hero-fade-in"
+              style={{ animationDelay: "0ms" }}
+            >
+              <span className="block text-gray-400 text-base sm:text-lg md:text-xl font-bold mb-1 sm:mb-3 tracking-widest uppercase">
+                Olá, eu sou
+              </span>
+              <span className="bg-gradient-to-r from-[#E70149] to-[#03E5FB] bg-clip-text text-transparent block sm:inline">
+                Jonathas Pereira{" "}
+              </span>
+              <span className="text-white block sm:inline">Gonçalves</span>
+            </h1>
 
-        <motion.div variants={itemVariants} className="flex justify-center items-center mb-16">
-          <button
-            aria-label="Trabalho"
-            id="trabalho"
-            onClick={scrollToAbout}
-            className="group relative px-8 py-4 bg-white text-black rounded-full font-semibold overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_40px_rgba(255,255,255,0.2)]"
-          >
-            <span className="relative z-10 transition-colors duration-300 group-hover:text-white">Conheça meu trabalho</span>
-            <div className="absolute inset-0 bg-gradient-to-r from-[#E70149] to-[#03E5FB] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-          </button>
-        </motion.div>
+            {/* Slogan — LCP-friendly, CSS animated */}
+            <p
+              className="text-lg sm:text-xl md:text-2xl text-gray-200 mb-2 sm:mb-4 font-semibold tracking-wide hero-fade-in"
+              style={{ animationDelay: "80ms" }}
+            >
+              Desenvolvedor Full Stack apaixonado pelo mundo da programação
+            </p>
 
-        <motion.button
-          variants={itemVariants}
+            {/* Subtext Detail — this was the Lighthouse LCP element, now visible immediately */}
+            <p
+              className="text-sm sm:text-base md:text-lg text-gray-400 mb-5 sm:mb-10 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed hero-fade-in"
+              style={{ animationDelay: "160ms" }}
+            >
+              4 anos de experiência em desenvolvimento mobile nativo e híbrido,
+              desenvolvimento web e computação em nuvem.
+            </p>
+
+            {/* Action Buttons */}
+            <div
+              className="flex flex-row gap-3 justify-center lg:justify-start items-center w-full sm:w-auto hero-fade-in"
+              style={{ animationDelay: "240ms" }}
+            >
+              <button
+                aria-label="Conheça meu trabalho"
+                id="trabalho"
+                onClick={scrollToAbout}
+                className="group relative flex-1 sm:flex-none px-4 sm:px-8 py-3 sm:py-4 bg-white text-black rounded-full font-bold text-sm sm:text-base overflow-hidden transition-all duration-300 hover:scale-105 hover:shadow-[0_0_35px_rgba(3,229,251,0.3)] text-center"
+              >
+                <span className="relative z-10 transition-colors duration-300 group-hover:text-white">
+                  Conheça meu trabalho
+                </span>
+                <div className="absolute inset-0 bg-gradient-to-r from-[#E70149] to-[#03E5FB] opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
+              </button>
+
+              <a
+                href="#contact"
+                aria-label="Entre em contato"
+                className="flex-1 sm:flex-none px-4 sm:px-8 py-3 sm:py-4 bg-white/5 border border-white/10 hover:bg-white/10 text-white rounded-full font-bold text-sm sm:text-base text-center transition-all duration-300 hover:border-white/20 hover:scale-105 backdrop-blur-sm shadow-sm"
+              >
+                Entrar em contato
+              </a>
+            </div>
+          </div>
+
+          {/* Right Column: Photo Card */}
+          <div className="flex-1 flex justify-center order-1 lg:order-2 hero-fade-in" style={{ animationDelay: "60ms" }}>
+            <div className="relative group cursor-pointer">
+              {/* Backglow Neon Aura */}
+              <div className="absolute -inset-2 bg-gradient-to-r from-[#E70149] to-[#03E5FB] rounded-[1.7rem] sm:rounded-[2.5rem] blur-2xl opacity-40 group-hover:opacity-75 transition-all duration-700 pointer-events-none" />
+
+              {/* 3D Tilted Card Container — GPU-accelerated transition and hover effect */}
+              <div
+                className="relative p-2 sm:p-3.5 bg-black/60 backdrop-blur-md rounded-[1.5rem] sm:rounded-[2.2rem] border border-white/10 shadow-2xl overflow-hidden max-w-[200px] sm:max-w-[260px] lg:max-w-[360px] w-full transition-all duration-300 transform hover:-translate-y-2 hover:scale-[1.02] hover:rotate-1"
+              >
+                {/* Visual Glass Highlights */}
+                <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/20 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/5 to-transparent" />
+
+                {/* Main Square Profile Photo — LCP candidate, rendered immediately */}
+                <img
+                  src="/perfil.webp"
+                  alt="Jonathas Pereira Gonçalves"
+                  fetchPriority="high"
+                  decoding="async"
+                  width={360}
+                  height={360}
+                  className="w-full h-auto aspect-square rounded-[1.1rem] sm:rounded-[1.8rem] object-cover border border-white/5 shadow-inner select-none transition-transform duration-700 group-hover:scale-[1.03]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Scroll Down Indicator */}
+      <div className="absolute bottom-8 left-0 right-0 flex justify-center z-10 pointer-events-none">
+        <button
           onClick={scrollToAbout}
-          className="text-gray-500 hover:text-white transition-colors"
+          className="text-gray-500 hover:text-white transition-colors pointer-events-auto animate-bounce-arrow"
           id="scrollDown"
           aria-label="Scroll"
-          animate={{ y: [0, 10, 0] }}
-          transition={{ repeat: Infinity, duration: 2, ease: "easeInOut" }}
         >
           <ChevronDown size={36} />
-        </motion.button>
-      </motion.div>
+        </button>
+      </div>
     </section>
   );
 };

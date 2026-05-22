@@ -1,5 +1,6 @@
 import React from "react";
 import { motion, Variants } from "framer-motion";
+import SkillsBackground from "./SkillsBackground";
 
 const Skills: React.FC = () => {
   const skillCategories = [
@@ -296,8 +297,38 @@ const Skills: React.FC = () => {
       id="skills"
       className="relative py-24 bg-surface/30 overflow-hidden"
     >
+      {/* Animated Section Divider */}
+      <div className="absolute top-0 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden h-24">
+        {/* Soft background transition gradient */}
+        <div className="absolute inset-0 bg-gradient-to-b from-[#000000] to-transparent h-full opacity-100" />
+        
+        {/* The thin divider line base */}
+        <div className="absolute top-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#E70149]/40 via-[#03E5FB]/50 to-[#E70149]/40" />
+        
+        {/* Laser lights sliding along the line */}
+        <div className="absolute top-0 left-0 right-0 h-[1.5px] overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-full animate-laser-1">
+            <div className="absolute right-0 top-0 h-full w-[250px] bg-gradient-to-r from-transparent via-[#03E5FB] to-transparent" />
+          </div>
+          <div className="absolute top-0 left-0 w-full h-full animate-laser-2">
+            <div className="absolute right-0 top-0 h-full w-[200px] bg-gradient-to-r from-transparent via-[#E70149] to-transparent" />
+          </div>
+        </div>
+        
+        {/* Neon glow effect */}
+        <div className="absolute top-0 left-0 right-0 h-[8px] bg-gradient-to-r from-[#E70149]/15 via-[#03E5FB]/25 to-[#E70149]/15 blur-[4px] origin-top animate-pulse-glow-full" />
+      </div>
+
+      {/* Interactive technical web background */}
+      <SkillsBackground 
+        colorNodes="#03E5FB" 
+        colorLines="#E70149" 
+        density={150} 
+        maxOpacityNodes={0.45} 
+        maxOpacityLines={0.25} 
+      />
+
       {/* Background decoration */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#03E5FB]/10 rounded-full blur-[120px] pointer-events-none" />
       <div className="absolute bottom-0 left-0 w-96 h-96 bg-[#E70149]/10 rounded-full blur-[120px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -349,6 +380,7 @@ const Skills: React.FC = () => {
                           src={skill.icon}
                           alt={skill.name}
                           loading="lazy"
+                          decoding="async"
                           width={40}
                           height={40}
                           className="w-10 h-10 object-contain drop-shadow-md"
@@ -391,6 +423,28 @@ const Skills: React.FC = () => {
             </div>
           </div>
         </motion.div>
+      </div>
+
+      {/* Animated Section Divider (Bottom) */}
+      <div className="absolute bottom-0 left-0 right-0 w-full pointer-events-none z-20 overflow-hidden h-24">
+        {/* Soft background transition gradient */}
+        <div className="absolute inset-0 bg-gradient-to-t from-[#000000] to-transparent h-full opacity-100" />
+        
+        {/* The thin divider line base */}
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] bg-gradient-to-r from-[#E70149]/40 via-[#03E5FB]/50 to-[#E70149]/40" />
+        
+        {/* Laser lights sliding along the line */}
+        <div className="absolute bottom-0 left-0 right-0 h-[1.5px] overflow-hidden">
+          <div className="absolute top-0 left-0 w-full h-full animate-laser-1">
+            <div className="absolute right-0 top-0 h-full w-[250px] bg-gradient-to-r from-transparent via-[#03E5FB] to-transparent" />
+          </div>
+          <div className="absolute top-0 left-0 w-full h-full animate-laser-2">
+            <div className="absolute right-0 top-0 h-full w-[200px] bg-gradient-to-r from-transparent via-[#E70149] to-transparent" />
+          </div>
+        </div>
+        
+        {/* Neon glow effect */}
+        <div className="absolute bottom-0 left-0 right-0 h-[8px] bg-gradient-to-r from-[#E70149]/15 via-[#03E5FB]/25 to-[#E70149]/15 blur-[4px] origin-bottom animate-pulse-glow-full" />
       </div>
     </section>
   );

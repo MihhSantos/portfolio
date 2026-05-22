@@ -1,6 +1,7 @@
 import React from "react";
 import { Calendar, MapPin, Building } from "lucide-react";
 import { motion } from "framer-motion";
+import ExperienceBackground from "./ExperienceBackground";
 
 const Experience: React.FC = () => {
   const experiences = [
@@ -70,22 +71,9 @@ const Experience: React.FC = () => {
       className="py-24 bg-background relative overflow-hidden"
       role="contentinfo"
     >
-      {/* Background decoration */}
-      <motion.div
-        animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.8, 0.5] }}
-        transition={{ duration: 8, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/2 left-0 w-64 h-64 bg-[#E70149]/10 rounded-full blur-[100px] pointer-events-none"
-      />
-      <motion.div
-        animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.9, 0.5] }}
-        transition={{
-          duration: 10,
-          repeat: Infinity,
-          ease: "easeInOut",
-          delay: 2,
-        }}
-        className="absolute bottom-0 right-0 w-96 h-96 bg-[#03E5FB]/10 rounded-full blur-[100px] pointer-events-none"
-      />
+      {/* Dynamic stage spotlight show background */}
+      <ExperienceBackground />
+
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
@@ -130,7 +118,7 @@ const Experience: React.FC = () => {
 
                   {/* Content */}
                   <div
-                    className={`ml-12 md:ml-0 md:w-1/2 ${isEven ? "md:pr-16 md:text-left" : "md:pl-16 md:text-left"}`}
+                    className={`w-full min-w-0 ml-12 md:ml-0 md:w-1/2 ${isEven ? "md:pr-16 md:text-left" : "md:pl-16 md:text-left"}`}
                   >
                     <div className="glass-card p-8 rounded-2xl hover:border-white/20 transition-all duration-300 group">
                       <div
@@ -161,16 +149,16 @@ const Experience: React.FC = () => {
                             size={16}
                             className="text-[#E70149] shrink-0"
                           />
-                          <span className="font-medium text-gray-300 truncate">
+                          <span className="font-medium text-gray-300">
                             {exp.company}
                           </span>
                         </div>
-                        <div className="flex items-center gap-2 min-w-0 flex-1">
+                        <div className="flex items-center gap-2 min-w-0">
                           <MapPin
                             size={16}
                             className="text-[#E70149] shrink-0"
                           />
-                          <span className="text-sm truncate">
+                          <span className="text-sm">
                             {exp.location}
                           </span>
                         </div>
