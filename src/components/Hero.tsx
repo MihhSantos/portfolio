@@ -1,12 +1,15 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, lazy, Suspense } from "react";
 import { ChevronDown } from "lucide-react";
-import AntigravityParticles from "./AntigravityParticles";
+
+const AntigravityParticles = lazy(() => import("./AntigravityParticles"));
 
 const Hero: React.FC = () => {
   const [density, setDensity] = useState(200);
   const [isInteractive, setIsInteractive] = useState(true);
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     const handleResize = () => {
       const isMobile = window.innerWidth < 768;
       setDensity(isMobile ? 70 : 200);
@@ -41,14 +44,18 @@ const Hero: React.FC = () => {
       />
 
       {/* Interactive concentric capsule particle trail */}
-      <AntigravityParticles
-        color1="#E70149"
-        color2="#03E5FB"
-        color3="#000000"
-        density={density}
-        particlesScale={0.7}
-        interactive={isInteractive}
-      />
+      {isMounted && (
+        <Suspense fallback={null}>
+          <AntigravityParticles
+            color1="#E70149"
+            color2="#03E5FB"
+            color3="#000000"
+            density={density}
+            particlesScale={0.7}
+            interactive={isInteractive}
+          />
+        </Suspense>
+      )}
 
       {/*
         CRITICAL: Using CSS keyframe animations instead of framer-motion initial opacity:0

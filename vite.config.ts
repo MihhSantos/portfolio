@@ -7,6 +7,11 @@ export default defineConfig({
   build: {
     target: 'esnext',
     cssCodeSplit: true,
+    modulePreload: {
+      resolveDependencies(url, deps) {
+        return deps.filter(dep => !dep.includes('framer') && !dep.includes('markdown'));
+      }
+    },
     rollupOptions: {
       output: {
         manualChunks: {
