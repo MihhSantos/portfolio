@@ -122,7 +122,7 @@ const Hero: React.FC = () => {
           </div>
 
           {/* Right Column: Photo Card */}
-          <div className="flex-1 flex justify-center order-1 lg:order-2 hero-fade-in" style={{ animationDelay: "60ms" }}>
+          <div className="flex-1 flex justify-center order-1 lg:order-2">
             <div className="relative group cursor-pointer">
               {/* Backglow Neon Aura */}
               <div className="absolute -inset-2 bg-gradient-to-r from-[#E70149] to-[#03E5FB] rounded-[1.7rem] sm:rounded-[2.5rem] blur-2xl opacity-40 group-hover:opacity-75 transition-all duration-700 pointer-events-none" />

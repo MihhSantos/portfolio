@@ -1,7 +1,6 @@
 import React, { useState, useRef, useEffect } from "react";
 import { MessageCircle, X, Send, Bot, User } from "lucide-react";
 import ReactMarkdown from "react-markdown";
-import Carry from "../../public/Carry sem fundo.webp"
 
 interface Message {
   id: string;
@@ -139,7 +138,7 @@ const ChatBot: React.FC = () => {
             <div className="flex items-center space-x-3">
               <div className="p-2 bg-white/20 rounded-full">
               
-                <img src={Carry} width={20} height={20}/>
+                <img src="/Carry sem fundo.webp" width={20} height={20}/>
               </div>
               <div>
                 <h3 className="text-white font-semibold">Carry AI</h3>
@@ -174,7 +173,7 @@ const ChatBot: React.FC = () => {
                 >
                   <div className="flex items-start space-x-2">
                     {!message.isUser && (
-                       <img src={Carry} width={16} height={16}/>
+                       <img src="/Carry sem fundo.webp" width={16} height={16}/>
                     )}
                     {message.isUser && (
                       <User

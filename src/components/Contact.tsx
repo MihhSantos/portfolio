@@ -1,7 +1,6 @@
 import React from "react";
 import { motion, Variants } from "framer-motion";
 import { Mail, Phone, MapPin, Github, Linkedin, Building } from "lucide-react";
-import Whatsapp from "../../public/whatsapp.webp";
 
 const Contact: React.FC = () => {
   const handleSubmit = (event: React.FormEvent) => {
@@ -228,7 +227,7 @@ const Contact: React.FC = () => {
                 Envie uma Mensagem
               </h3>
               <img
-                src={Whatsapp}
+                src="/whatsapp.webp"
                 width={40}
                 height={40}
                 className="ml-4 drop-shadow-lg"

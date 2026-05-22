@@ -1,6 +1,5 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X, Github, Linkedin, Mail, Phone } from 'lucide-react';
-import Logo from "../../public/logo-jhow.webp";
 
 interface HeaderProps {
   isMenuOpen: boolean;
@@ -47,7 +46,7 @@ const Header: React.FC<HeaderProps> = ({ isMenuOpen, setIsMenuOpen }) => {
         }`}>
           <div className="flex items-center gap-3">
             <img 
-              src={Logo}
+              src="/logo-jhow.webp"
               alt="Jhow Technology Logo" 
               className="h-9 w-9 rounded-full shadow-lg"
             />

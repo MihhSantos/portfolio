@@ -1,7 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Heart, Code } from 'lucide-react';
-import Logo from "../../public/logo-jhow.webp"
 
 const Footer: React.FC = () => {
   return (
@@ -20,7 +19,7 @@ const Footer: React.FC = () => {
           <div className="flex items-center justify-center gap-3 mb-6">
             <div className="p-2 bg-white/5 rounded-xl border border-white/10 shadow-[0_0_15px_rgba(255,255,255,0.05)]">
               <img 
-                src={Logo}
+                src="/logo-jhow.webp"
                 alt="Jhow Technology Logo" 
                 className="h-10 w-10 object-contain drop-shadow-md"
               />
