@@ -6,7 +6,7 @@ import {
   Github,
   Terminal,
   Package,
-  FileCode2,
+  /*FileCode2,*/
   BookOpen,
 } from "lucide-react";
 
@@ -108,7 +108,7 @@ const Projects: React.FC = () => {
       color: "from-[#F55501] to-[#c24301]",
       glowColor: "rgba(245, 85, 1, 0.4)",
     },
-    {
+    /*{
       title: "J-Code-Essentials",
       description:
         "Extensão para VS Code que oferece uma ampla variedade de snippets de código para acelerar o desenvolvimento em JS, SQL, HTML, CSS e React.",
@@ -118,7 +118,7 @@ const Projects: React.FC = () => {
       technologies: ["VS Code API", "Snippets", "JSON"],
       color: "from-[#5100FF] to-[#3a00b8]",
       glowColor: "rgba(81, 0, 255, 0.4)",
-    },
+    },*/
   ];
 
   const containerVariants: Variants = {
