@@ -48,6 +48,23 @@ const Projects: React.FC = () => {
       glowColor: "rgba(63, 63, 70, 0.4)",
     },
     {
+      title: "TicoVsTeco",
+      description:
+        "Desafie seus amigos no modo online com salas em tempo real ou enfrente o Bot inteligente no Tico vs Teco! Um jogo da velha rankeado competitivo com placar global de jogadores.",
+      icon: <img src="/TicoVsTeco.webp" width={40} height={40} alt="TicoVsTeco" className="drop-shadow-lg" />,
+      link: "https://tico-vs-teco.jhowtech.com.br/",
+      github: null,
+      technologies: [
+        "React",
+        "TypeScript",
+        "Tailwind CSS",
+        "Gemini IA",
+        "Firebase",
+      ],
+      color: "from-[#2563eb] to-[#1d4ed8]",
+      glowColor: "rgba(37, 99, 235, 0.4)",
+    },
+    {
       title: "StudyFlow",
       description:
         "Plataforma de estudos para organizar seu cronograma e ajudá-lo a estudar com geração de flashcards com inteligência artificial.",
