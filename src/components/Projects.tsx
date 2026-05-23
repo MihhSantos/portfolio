@@ -28,7 +28,7 @@ const Projects: React.FC = () => {
         "Vite",
       ],
       color: "from-gray-800 to-gray-700",
-      glowColor: "rgba(75, 85, 99, 0.4)",
+      glowColor: "rgba(255, 0, 95, 0.4)",
     },
     {
       title: "On News",
@@ -45,7 +45,7 @@ const Projects: React.FC = () => {
         "Vite",
       ],
       color: "from-zinc-800 to-zinc-700",
-      glowColor: "rgba(63, 63, 70, 0.4)",
+      glowColor: "rgba(9, 225, 225, 0.4)",
     },
     {
       title: "TicoVsTeco",
@@ -62,7 +62,7 @@ const Projects: React.FC = () => {
         "Firebase",
       ],
       color: "from-gray-800 to-gray-700",
-      glowColor: "rgba(37, 99, 235, 0.4)",
+      glowColor: "rgba(255, 210, 0, 0.4)",
     },
     {
       title: "StudyFlow",
