@@ -61,7 +61,7 @@ const Projects: React.FC = () => {
         "Gemini IA",
         "Firebase",
       ],
-      color: "from-[#2563eb] to-[#1d4ed8]",
+      color: "from-gray-800 to-gray-700",
       glowColor: "rgba(37, 99, 235, 0.4)",
     },
     {
