@@ -187,7 +187,7 @@ const Projects: React.FC = () => {
               className="glass-card p-8 rounded-3xl border border-white/5 hover:border-white/20 transition-all duration-500 group relative overflow-hidden flex flex-col h-full"
             >
               <div 
-                className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-3xl"
+                className="absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-500 rounded-3xl pointer-events-none"
                 style={{ background: project.glowColor }}
               />
               
