@@ -23,7 +23,7 @@ const Experience: React.FC = () => {
       location: "Bauru, SP",
       description: [
         "Criei diversos WebApps, aplicativos, ERPs e páginas estáticas para diversos clientes, sendo o maior dele o Sebrae no projeto ALI Academy",
-        "Tecnologias: React, React Native, Next, Vite, Node, GraphQL, Google Cloud, AWS, Vercel, Oracle DB e SQL Server",
+        "Tecnologias: React, React Native, Next, Vite, Node, Python, FastAPI, GraphQL, Google Cloud, AWS, Vercel, Oracle DB e SQL Server",
       ],
       current: true,
     },
@@ -35,7 +35,7 @@ const Experience: React.FC = () => {
       description: [
         "Responsável por cuidar de todas a infraestrutura de software da empresa, desenvolvendo soluções internas para automatizar e simplificar processos",
         "Criei diversos WebApps para os alunos da instituição, para diversas finalidades, fazendo com que a experiência dos usuários fosse imersivas e agradável",
-        "Tecnologias: React, React Native, Node, GraphQL, Laravel, Google Cloud, PostgreSQL, Python",
+        "Tecnologias: React, React Native, Vue, Angular, Node, GraphQL, Laravel, RabbitMQ, Java, Spring, Google Cloud, PostgreSQL, Python, FastAPI,  Django, PostgreSQL e MongoDB",
       ],
       current: false,
     },
@@ -47,19 +47,19 @@ const Experience: React.FC = () => {
       description: [
         "Responsável pelo projeto que culminou na criação do app que é utilizado por toda instituição para envio de atividades acadêmicas",
         "Desenvolvi diversas páginas web para lançamentos de produtos digitais",
-        "Tecnologias: React, React Native, Node, Wordpress, Google Cloud, Azure",
+        "Tecnologias: React, React Native, Node, PHP, Laravel, Java, Spring, Wordpress, Google Cloud, Azure e  MySQL",
       ],
       current: false,
     },
     {
       title: "Programador Mobile",
       company: "Honorio Advocacia",
-      period: "Janeiro 2021 - Junho 2022",
+      period: "Janeiro 2020 - Junho 2022",
       location: "Bauru, SP",
       description: [
         "Responsável pelo projeto de ERP integrado a um app para auxiliar os clientes da empresa",
         "Desenvolvi um início de app para a criação de uma rede de relacionamentos dos clientes para a Empresa",
-        "Tecnologias: React, React Native, Node, AWS",
+        "Tecnologias: React, React Native, Node, Java, Spring, AWS e PostgreSQL",
       ],
       current: false,
     },

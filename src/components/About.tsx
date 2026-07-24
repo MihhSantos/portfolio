@@ -74,7 +74,7 @@ const About: React.FC = () => {
         >
           <div className="space-y-8">
             <motion.p variants={itemVariants} className="text-xl text-gray-600 leading-relaxed font-light">
-              Profissional na área de desenvolvimento de software há 4 anos, sendo todos voltados para o segmento de 
+              Profissional na área de desenvolvimento de software há 6 anos, sendo todos voltados para o segmento de 
               desenvolvimento mobile nativo e híbrido, desenvolvimento web e computação em nuvem.
             </motion.p>
             

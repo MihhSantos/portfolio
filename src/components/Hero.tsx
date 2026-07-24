@@ -97,7 +97,7 @@ const Hero: React.FC = () => {
               className="text-sm sm:text-base md:text-lg text-gray-400 mb-5 sm:mb-10 max-w-xl mx-auto lg:mx-0 font-light leading-relaxed hero-fade-in"
               style={{ animationDelay: "160ms" }}
             >
-              4 anos de experiência em desenvolvimento mobile nativo e híbrido,
+              6 anos de experiência em desenvolvimento mobile nativo e híbrido,
               desenvolvimento web e computação em nuvem.
             </p>
 
