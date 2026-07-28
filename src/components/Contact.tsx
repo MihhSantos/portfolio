@@ -1,6 +1,6 @@
 import React from "react";
 import { motion, Variants } from "framer-motion";
-import { Mail, Phone, MapPin, Github, Linkedin, Building } from "lucide-react";
+import { Mail, Phone, MapPin, Linkedin, BarChart2 } from "lucide-react";
 
 const Contact: React.FC = () => {
   const handleSubmit = (event: React.FormEvent) => {
@@ -14,8 +14,8 @@ const Contact: React.FC = () => {
     const message = (form.elements.namedItem("message") as HTMLTextAreaElement)
       .value;
 
-    const phoneNumber = "5514988168763";
-    const whatsappMessage = `Olá Jonathas, tudo bem? 🚀\n\nMeu nome é *${name}* e preenchi o formulário no seu portfólio. Gostaria de conversar com você!\n\n*Assunto:* ${subject}\n*Meu Email:* ${email}\n\n*Mensagem:*\n"${message}"\n\nAguardo seu retorno!`;
+    const phoneNumber = "5514991091983";
+    const whatsappMessage = `Olá Miriã, tudo bem? 🚀\n\nMeu nome é *${name}* e preenchi o formulário no seu portfólio. Gostaria de conversar com você!\n\n*Assunto:* ${subject}\n*Meu Email:* ${email}\n\n*Mensagem:*\n"${message}"\n\nAguardo seu retorno!`;
     const whatsappLink = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
       whatsappMessage,
     )}`;
@@ -50,7 +50,7 @@ const Contact: React.FC = () => {
       <motion.div
         animate={{ scale: [1, 1.2, 1], opacity: [0.5, 0.9, 0.5] }}
         transition={{ duration: 9, repeat: Infinity, ease: "easeInOut" }}
-        className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#03E5FB]/10 rounded-full blur-[120px] pointer-events-none"
+        className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#0AFF0E]/10 rounded-full blur-[120px] pointer-events-none"
       />
       <motion.div
         animate={{ scale: [1, 1.3, 1], opacity: [0.5, 0.9, 0.5] }}
@@ -60,10 +60,8 @@ const Contact: React.FC = () => {
           ease: "easeInOut",
           delay: 2,
         }}
-        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#E70149]/10 rounded-full blur-[120px] pointer-events-none"
+        className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#23D48E]/10 rounded-full blur-[120px] pointer-events-none"
       />
-
-
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
@@ -75,14 +73,13 @@ const Contact: React.FC = () => {
         >
           <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">
             Entre em{" "}
-            <span className="bg-gradient-to-r from-[#E70149] to-[#03E5FB] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#0AFF0E] to-[#23D48E] bg-clip-text text-transparent">
               Contato
             </span>
           </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-[#E70149] to-[#03E5FB] mx-auto rounded-full decoration-glow"></div>
-          <p className="text-lg text-gray-400 mt-6 max-w-2xl mx-auto leading-relaxed">
-            Vamos conversar sobre seu próximo projeto? Estou sempre aberto a
-            novas oportunidades e desafios.
+          <div className="w-24 h-1.5 bg-gradient-to-r from-[#0AFF0E] to-[#23D48E] mx-auto rounded-full decoration-glow"></div>
+          <p className="text-lg text-gray-300 mt-6 max-w-2xl mx-auto leading-relaxed">
+            Vamos conversar sobre análise de dados, dashboards e oportunidades? Estou à disposição para conectar!
           </p>
         </motion.div>
 
@@ -95,8 +92,8 @@ const Contact: React.FC = () => {
         >
           {/* Contact Info */}
           <motion.div variants={itemVariants} className="space-y-8">
-            <div className="glass-card p-8 md:p-10 rounded-3xl border border-white/5 relative overflow-hidden group">
-              <div className="absolute top-0 right-0 w-64 h-64 bg-[#03E5FB]/10 rounded-full blur-[80px] group-hover:bg-[#03E5FB]/20 transition-colors duration-500 pointer-events-none" />
+            <div className="glass-card p-8 md:p-10 rounded-3xl border border-[#0AFF0E]/20 bg-[#023344]/80 relative overflow-hidden group">
+              <div className="absolute top-0 right-0 w-64 h-64 bg-[#0AFF0E]/10 rounded-full blur-[80px] group-hover:bg-[#0AFF0E]/20 transition-colors duration-500 pointer-events-none" />
 
               <h3 className="text-2xl font-bold text-white mb-8 tracking-wide relative z-10">
                 Informações de Contato
@@ -104,7 +101,7 @@ const Contact: React.FC = () => {
 
               <div className="space-y-8 relative z-10">
                 <div className="flex items-center gap-4 sm:gap-6 group/item hover:translate-x-2 transition-transform duration-300">
-                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#03E5FB] group-hover/item:border-[#03E5FB]/50 group-hover/item:shadow-[0_0_15px_rgba(3,229,251,0.3)] transition-all">
+                  <div className="w-14 h-14 bg-black/40 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#0AFF0E] group-hover/item:border-[#0AFF0E]/50 group-hover/item:shadow-[0_0_15px_rgba(10,255,14,0.3)] transition-all">
                     <Mail size={24} />
                   </div>
                   <div className="min-w-0">
@@ -112,35 +109,35 @@ const Contact: React.FC = () => {
                       Email
                     </h4>
                     <a
-                      href="mailto:jonathaspereira673@gmail.com"
+                      href="mailto:miriaalvesdossantos687@hotmail.com"
                       aria-label="Email"
-                      className="text-white font-medium hover:text-[#03E5FB] transition-colors break-all text-sm sm:text-base"
+                      className="text-white font-medium hover:text-[#0AFF0E] transition-colors break-all text-sm sm:text-base"
                     >
-                      jonathaspereira673@gmail.com
+                      miriaalvesdossantos687@hotmail.com
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4 sm:gap-6 group/item hover:translate-x-2 transition-transform duration-300">
-                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#25D366] group-hover/item:border-[#25D366]/50 group-hover/item:shadow-[0_0_15px_rgba(37,211,102,0.3)] transition-all">
+                  <div className="w-14 h-14 bg-black/40 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#23D48E] group-hover/item:border-[#23D48E]/50 group-hover/item:shadow-[0_0_15px_rgba(35,212,142,0.3)] transition-all">
                     <Phone size={24} />
                   </div>
                   <div className="min-w-0">
                     <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
-                      Telefone
+                      Telefone / WhatsApp
                     </h4>
                     <a
-                      href="tel:+5514988168763"
+                      href="tel:+5514991091983"
                       aria-label="Telefone"
-                      className="text-white font-medium hover:text-[#25D366] transition-colors text-sm sm:text-base"
+                      className="text-white font-medium hover:text-[#23D48E] transition-colors text-sm sm:text-base"
                     >
-                      +55 14 988168763
+                      (14) 99109-1983
                     </a>
                   </div>
                 </div>
 
                 <div className="flex items-center gap-4 sm:gap-6 group/item hover:translate-x-2 transition-transform duration-300">
-                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#E70149] group-hover/item:border-[#E70149]/50 group-hover/item:shadow-[0_0_15px_rgba(231,1,73,0.3)] transition-all">
+                  <div className="w-14 h-14 bg-black/40 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#0AFF0E] group-hover/item:border-[#0AFF0E]/50 group-hover/item:shadow-[0_0_15px_rgba(10,255,14,0.3)] transition-all">
                     <MapPin size={24} />
                   </div>
                   <div className="min-w-0">
@@ -152,64 +149,38 @@ const Contact: React.FC = () => {
                     </p>
                   </div>
                 </div>
-
-                <div className="flex items-center gap-4 sm:gap-6 group/item hover:translate-x-2 transition-transform duration-300">
-                  <div className="w-14 h-14 bg-white/5 backdrop-blur-md rounded-2xl flex-shrink-0 flex items-center justify-center border border-white/10 text-[#A855F7] group-hover/item:border-[#A855F7]/50 group-hover/item:shadow-[0_0_15px_rgba(168,85,247,0.3)] transition-all">
-                    <Building size={24} />
-                  </div>
-                  <div className="min-w-0">
-                    <h4 className="font-semibold text-gray-300 text-sm uppercase tracking-wider mb-1">
-                      Empresa
-                    </h4>
-                    <p className="text-white font-medium text-sm sm:text-base">Jhow Technology</p>
-                  </div>
-                </div>
               </div>
 
               <div className="mt-10 pt-8 border-t border-white/10 relative z-10">
                 <h4 className="font-semibold text-gray-300 mb-5 text-sm uppercase tracking-wider">
-                  Redes Sociais
+                  Rede Profissional
                 </h4>
                 <div className="flex gap-4">
                   <a
-                    href="https://github.com/JHOW2004"
-                    target="_blank"
-                    aria-label="Github"
-                    rel="noopener noreferrer"
-                    className="w-12 h-12 bg-white/5 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/10 text-white hover:bg-white/10 hover:border-white/30 hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(255,255,255,0.1)] transition-all duration-300"
-                  >
-                    <Github size={20} />
-                  </a>
-                  <a
-                    href="https://www.linkedin.com/in/jonathas-pereira-gon%C3%A7alves-abb045211"
+                    href="https://linkedin.com/in/miriasantosdev/"
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Linkedin"
-                    className="w-12 h-12 bg-white/5 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/10 text-white hover:bg-[#0077B5]/20 hover:text-[#0077B5] hover:border-[#0077B5]/50 hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(0,119,181,0.2)] transition-all duration-300"
+                    className="w-12 h-12 bg-black/40 backdrop-blur-sm rounded-xl flex items-center justify-center border border-white/10 text-[#0AFF0E] hover:bg-[#023344] hover:border-[#0AFF0E]/50 hover:-translate-y-1 hover:shadow-[0_5px_15px_rgba(10,255,14,0.2)] transition-all duration-300"
                   >
-                    <Linkedin size={20} />
+                    <Linkedin size={22} />
                   </a>
                 </div>
               </div>
             </div>
 
-            <div className="glass-card p-8 rounded-3xl border border-[#03E5FB]/20 bg-gradient-to-br from-[#03E5FB]/5 to-transparent relative overflow-hidden group">
-              <div className="absolute inset-0 bg-gradient-to-r from-[#03E5FB]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <h3 className="text-2xl font-bold text-white mb-4 relative z-10">
-                Jhow Technology
+            <div className="glass-card p-8 rounded-3xl border border-[#0AFF0E]/30 bg-[#023344]/90 relative overflow-hidden group">
+              <div className="absolute inset-0 bg-gradient-to-r from-[#0AFF0E]/10 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              <h3 className="text-2xl font-bold text-white mb-4 relative z-10 flex items-center gap-3">
+                <BarChart2 className="text-[#0AFF0E]" />
+                BI & Business Intelligence
               </h3>
-              <p className="text-gray-300 mb-6 leading-relaxed relative z-10">
-                Minha empresa onde criamos diversos sistemas. Já tivemos dezenas
-                de clientes, sendo o maior deles o Sebrae no projeto{" "}
-                <span className="text-[#03E5FB] font-semibold">
-                  ALI Academy
-                </span>
-                .
+              <p className="text-gray-200 mb-6 leading-relaxed relative z-10">
+                Especialista na transformação de dados brutos de varejo e logística em painéis interativos de tomada de decisão.
               </p>
-              <div className="bg-black/40 backdrop-blur-sm p-5 rounded-2xl border border-white/5 relative z-10">
-                <p className="text-sm font-medium text-gray-300 leading-relaxed border-l-2 border-[#E70149] pl-4">
-                  Especializada em desenvolvimento de sistemas web, mobile e
-                  soluções em nuvem.
+              <div className="bg-black/50 backdrop-blur-sm p-5 rounded-2xl border border-white/5 relative z-10">
+                <p className="text-sm font-medium text-gray-300 leading-relaxed border-l-2 border-[#0AFF0E] pl-4">
+                  Domínio em Qlik Sense, Power BI, SQL avançado e automação de pipelines em Python.
                 </p>
               </div>
             </div>
@@ -218,9 +189,9 @@ const Contact: React.FC = () => {
           {/* Contact Form */}
           <motion.div
             variants={itemVariants}
-            className="glass-card p-8 md:p-10 rounded-3xl border border-white/5 relative overflow-hidden h-max"
+            className="glass-card p-8 md:p-10 rounded-3xl border border-[#0AFF0E]/20 bg-[#023344]/80 relative overflow-hidden h-max"
           >
-            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#E70149]/10 rounded-full blur-[100px] pointer-events-none" />
+            <div className="absolute top-0 right-0 w-[400px] h-[400px] bg-[#0AFF0E]/10 rounded-full blur-[100px] pointer-events-none" />
 
             <div className="flex flex-row justify-center items-center mb-10 relative z-10">
               <h3 className="text-2xl md:text-3xl font-bold text-white">
@@ -249,7 +220,7 @@ const Contact: React.FC = () => {
                     id="name"
                     name="name"
                     required
-                    className="w-full px-5 py-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-[#03E5FB] focus:border-transparent transition-all outline-none text-white placeholder-gray-500"
+                    className="w-full px-5 py-4 bg-black/40 border border-white/10 rounded-2xl focus:ring-2 focus:ring-[#0AFF0E] focus:border-transparent transition-all outline-none text-white placeholder-gray-400"
                     placeholder="Seu nome"
                   />
                 </div>
@@ -265,7 +236,7 @@ const Contact: React.FC = () => {
                     id="email"
                     name="email"
                     required
-                    className="w-full px-5 py-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-[#03E5FB] focus:border-transparent transition-all outline-none text-white placeholder-gray-500"
+                    className="w-full px-5 py-4 bg-black/40 border border-white/10 rounded-2xl focus:ring-2 focus:ring-[#0AFF0E] focus:border-transparent transition-all outline-none text-white placeholder-gray-400"
                     placeholder="seu@email.com"
                   />
                 </div>
@@ -283,7 +254,7 @@ const Contact: React.FC = () => {
                   id="subject"
                   name="subject"
                   required
-                  className="w-full px-5 py-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-[#03E5FB] focus:border-transparent transition-all outline-none text-white placeholder-gray-500"
+                  className="w-full px-5 py-4 bg-black/40 border border-white/10 rounded-2xl focus:ring-2 focus:ring-[#0AFF0E] focus:border-transparent transition-all outline-none text-white placeholder-gray-400"
                   placeholder="Assunto da mensagem"
                 />
               </div>
@@ -300,7 +271,7 @@ const Contact: React.FC = () => {
                   rows={6}
                   name="message"
                   required
-                  className="w-full px-5 py-4 bg-white/5 border border-white/10 rounded-2xl focus:ring-2 focus:ring-[#03E5FB] focus:border-transparent transition-all outline-none text-white placeholder-gray-500 resize-none"
+                  className="w-full px-5 py-4 bg-black/40 border border-white/10 rounded-2xl focus:ring-2 focus:ring-[#0AFF0E] focus:border-transparent transition-all outline-none text-white placeholder-gray-400 resize-none"
                   placeholder="Como posso te ajudar?"
                 ></textarea>
               </div>
@@ -308,9 +279,8 @@ const Contact: React.FC = () => {
               <button
                 type="submit"
                 aria-label="Enviar Mensagem"
-                className="w-full bg-gradient-to-r from-[#E70149] to-[#c2013d] text-white py-4 px-6 rounded-2xl font-bold tracking-wide hover:shadow-[0_0_20px_rgba(231,1,73,0.4)] transition-all duration-300 relative overflow-hidden group/btn mt-4"
+                className="w-full bg-gradient-to-r from-[#0AFF0E] to-[#23D48E] text-black py-4 px-6 rounded-2xl font-extrabold tracking-wide hover:shadow-[0_0_25px_rgba(10,255,14,0.4)] transition-all duration-300 relative overflow-hidden group/btn mt-4 text-base"
               >
-                <span className="absolute inset-0 w-full h-full bg-white/20 -translate-x-full skew-x-12 group-hover/btn:animate-[shimmer_1.5s_infinite]"></span>
                 <span className="relative z-10 flex items-center justify-center gap-2">
                   Enviar Mensagem no WhatsApp
                   <svg

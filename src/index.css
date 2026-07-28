@@ -38,15 +38,15 @@
 
 @layer utilities {
   .glass {
-    @apply bg-black/40 backdrop-blur-xl border border-white/10;
+    @apply bg-[#023344]/80 backdrop-blur-xl border border-[#0AFF0E]/20;
   }
   
   .glass-card {
-    @apply bg-surface/50 backdrop-blur-lg border border-white/5 shadow-2xl;
+    @apply bg-[#023344]/70 backdrop-blur-lg border border-[#0AFF0E]/15 shadow-2xl;
   }
   
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-neutral-200 to-neutral-500;
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-white via-[#23D48E] to-[#0AFF0E];
   }
 
   /* Custom Scrollbar */
@@ -57,12 +57,12 @@
     background: #000000;
   }
   ::-webkit-scrollbar-thumb {
-    background: #333333;
+    background: #023344;
     border-radius: 5px;
-    border: 2px solid #000000;
+    border: 2px solid #0AFF0E;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #555555;
+    background: #23D48E;
   }
 
   /* Laser Flow animations for section divider */
@@ -563,4 +563,62 @@
 }
 .animate-bounce-arrow {
   animation: bounceArrow 2s ease-in-out infinite;
+}
+
+/* ==========================================
+   Uiverse.io Chip Loader Styles for Splash Screen
+   ========================================== */
+.splash-main-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100%;
+  width: 100%;
+}
+
+.splash-loader {
+  width: 100%;
+  max-width: 650px;
+}
+
+.trace-bg {
+  stroke: #1a2a35;
+  stroke-width: 1.8;
+  fill: none;
+}
+
+.trace-flow {
+  stroke-width: 1.8;
+  fill: none;
+  stroke-dasharray: 40 400;
+  stroke-dashoffset: 438;
+  filter: drop-shadow(0 0 6px currentColor);
+  animation: flow 3s cubic-bezier(0.5, 0, 0.9, 1) infinite;
+}
+
+.yellow {
+  stroke: #23D48E;
+  color: #23D48E;
+}
+.blue {
+  stroke: #00ccff;
+  color: #00ccff;
+}
+.green {
+  stroke: #0AFF0E;
+  color: #0AFF0E;
+}
+.purple {
+  stroke: #23D48E;
+  color: #23D48E;
+}
+.red {
+  stroke: #0AFF0E;
+  color: #0AFF0E;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: 0;
+  }
 }

@@ -18,8 +18,8 @@ interface CodeSymbol {
   swayOffset: number;
 }
 
-const symbols = ["{}", "</>", "[]", "=>", "const", "import", "&&", "||", "1", "0", "let", "fn"];
-const colors = ["#03E5FB", "#E70149"]; // Cyan and Pink
+const symbols = ["SQL", "DAX", "Qlik", "BI", "Pandas", "Python", "0", "1", "ETL", "R"];
+const colors = ["#0AFF0E", "#23D48E"]; // Green accents
 
 const ProjectsBackground: React.FC = () => {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);

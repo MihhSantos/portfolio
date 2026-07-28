@@ -1,5 +1,5 @@
 import React from 'react';
-import { Code, Smartphone, Cloud, Database } from 'lucide-react';
+import { BarChart3, Database, Cpu, FileCode2, GraduationCap, Award } from 'lucide-react';
 import { motion, Variants } from 'framer-motion';
 
 const About: React.FC = () => {
@@ -24,33 +24,33 @@ const About: React.FC = () => {
 
   const cards = [
     {
-      icon: <Code className="text-[#03E5FB]" size={28} />,
-      title: "Web Development",
-      desc: "React, Next.js, Vue, Angular e mais",
-      bgHover: "hover:shadow-[0_0_30px_rgba(3,229,251,0.15)]"
+      icon: <BarChart3 className="text-[#0AFF0E]" size={28} />,
+      title: "Business Intelligence",
+      desc: "Qlik Sense (Avançado), Power BI (DAX, Power Query), Storytelling com Dados",
+      bgHover: "hover:shadow-[0_10px_30px_rgba(2,51,68,0.15)]"
     },
     {
-      icon: <Smartphone className="text-[#E70149]" size={28} />,
-      title: "Mobile Development",
-      desc: "React Native, Ionic, apps nativos",
-      bgHover: "hover:shadow-[0_0_30px_rgba(231,1,73,0.15)]"
+      icon: <FileCode2 className="text-[#23D48E]" size={28} />,
+      title: "Linguagens & Análise",
+      desc: "SQL (CTEs, Joins, Queries Complexas), Python (Pandas, NumPy), R",
+      bgHover: "hover:shadow-[0_10px_30px_rgba(2,51,68,0.15)]"
     },
     {
-      icon: <Cloud className="text-[#03E5FB]" size={28} />,
-      title: "Cloud Computing",
-      desc: "AWS, Google Cloud, Azure",
-      bgHover: "hover:shadow-[0_0_30px_rgba(3,229,251,0.15)]"
+      icon: <Database className="text-[#0AFF0E]" size={28} />,
+      title: "Banco de Dados",
+      desc: "MySQL, PostgreSQL, Oracle, Modelagem Dimensional (Star Schema, Snowflake)",
+      bgHover: "hover:shadow-[0_10px_30px_rgba(2,51,68,0.15)]"
     },
     {
-      icon: <Database className="text-[#E70149]" size={28} />,
-      title: "Databases",
-      desc: "PostgreSQL, MySQL, Oracle, MongoDB, Redis",
-      bgHover: "hover:shadow-[0_0_30px_rgba(231,1,73,0.15)]"
+      icon: <Cpu className="text-[#23D48E]" size={28} />,
+      title: "Engenharia & Tecnologia",
+      desc: "ETL, Automação de Pipelines, Integração de APIs, Git/GitHub, Node.js",
+      bgHover: "hover:shadow-[0_10px_30px_rgba(2,51,68,0.15)]"
     }
   ];
 
   return (
-    <section id="about" className="relative py-24 bg-white overflow-hidden">
+    <section id="about" className="relative py-24 bg-[#FFFFFF] overflow-hidden">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div 
           initial={{ opacity: 0, y: 30 }}
@@ -60,9 +60,9 @@ const About: React.FC = () => {
           className="text-center mb-20"
         >
           <h2 className="text-4xl md:text-5xl font-black text-gray-900 mb-6 tracking-tight">
-            Sobre <span className="bg-gradient-to-r from-[#E70149] to-[#03E5FB] bg-clip-text text-transparent">Mim</span>
+            Sobre <span className="bg-gradient-to-r from-[#023344] via-[#23D48E] to-[#0AFF0E] bg-clip-text text-transparent">Mim</span>
           </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-[#E70149] to-[#03E5FB] mx-auto rounded-full opacity-80 decoration-glow"></div>
+          <div className="w-24 h-1.5 bg-gradient-to-r from-[#023344] via-[#23D48E] to-[#0AFF0E] mx-auto rounded-full opacity-80 decoration-glow"></div>
         </motion.div>
 
         <motion.div 
@@ -73,31 +73,52 @@ const About: React.FC = () => {
           className="grid lg:grid-cols-2 gap-16 items-center"
         >
           <div className="space-y-8">
-            <motion.p variants={itemVariants} className="text-xl text-gray-600 leading-relaxed font-light">
-              Profissional na área de desenvolvimento de software há 6 anos, sendo todos voltados para o segmento de 
-              desenvolvimento mobile nativo e híbrido, desenvolvimento web e computação em nuvem.
+            <motion.p variants={itemVariants} className="text-xl text-gray-700 leading-relaxed font-normal">
+              Analista de Dados com formação em Banco de Dados e experiência nos setores de varejo e logística, 
+              atuando no desenvolvimento de dashboards estratégicos, automação de pipelines e análise de indicadores de negócio.
             </motion.p>
             
-            <motion.p variants={itemVariants} className="text-xl text-gray-600 leading-relaxed font-light">
-              Sou desenvolvedor Full Stack podendo desempenhar qualquer função no âmbito de desenvolvimento, 
-              utilizando as principais e mais variadas linguagens usadas no mercado como: Java, Javascript/Typescript, 
-              PHP e entre outras linguagens.
+            <motion.p variants={itemVariants} className="text-xl text-gray-700 leading-relaxed font-normal">
+              Especialista em <strong className="text-[#023344] font-bold">SQL</strong>, <strong className="text-[#023344] font-bold">Python</strong> e ferramentas de BI (<strong className="text-[#023344] font-bold">Qlik Sense</strong> e <strong className="text-[#023344] font-bold">Power BI</strong>), 
+              com foco em transformar dados em insights acionáveis para suporte à tomada de decisão e otimização de processos.
             </motion.p>
 
-            <motion.div variants={itemVariants} className="bg-gray-50/80 backdrop-blur-md p-8 rounded-2xl relative overflow-hidden group shadow-lg border border-gray-200 hover:shadow-xl transition-shadow duration-300">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#E70149]/5 to-[#03E5FB]/5 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-              <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center gap-3">
-                <span className="w-8 h-1 bg-gradient-to-r from-[#E70149] to-[#03E5FB] rounded-full"></span>
-                Formação
+            <motion.div variants={itemVariants} className="bg-[#023344] p-8 rounded-3xl relative overflow-hidden group shadow-2xl border border-[#0AFF0E]/30 text-white">
+              <div className="absolute inset-0 bg-gradient-to-br from-[#0AFF0E]/10 to-[#23D48E]/10 opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
+              
+              <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3 relative z-10">
+                <GraduationCap className="text-[#0AFF0E]" size={28} />
+                Formação Acadêmica
               </h3>
-              <div className="space-y-6 relative z-10">
-                <div className="pl-4 border-l-2 border-gray-200 hover:border-[#03E5FB]/50 transition-colors duration-300">
-                  <h4 className="text-lg font-semibold text-gray-900 tracking-wide">Tecnólogo em Banco de Dados</h4>
-                  <p className="text-gray-500 mt-1 leading-relaxed">Fatec Bauru | 2022 – 2024</p>
+              
+              <div className="space-y-6 relative z-10 mb-8">
+                <div className="pl-4 border-l-2 border-[#0AFF0E] hover:border-[#23D48E] transition-colors duration-300">
+                  <h4 className="text-lg font-semibold text-white tracking-wide">Tecnólogo em Banco de Dados</h4>
+                  <p className="text-[#23D48E] mt-1 font-medium text-sm">FATEC – Faculdade de Tecnologia de Bauru | Conclusão: 2024</p>
                 </div>
-                <div className="pl-4 border-l-2 border-gray-200 hover:border-[#E70149]/50 transition-colors duration-300">
-                  <h4 className="text-lg font-semibold text-gray-900 tracking-wide">Técnico em Desenvolvimento de Sistemas</h4>
-                  <p className="text-gray-500 mt-1 leading-relaxed">ETEC Rodrigues de Abreu | 2020 - 2021</p>
+              </div>
+
+              <h3 className="text-2xl font-bold text-white mb-6 flex items-center gap-3 pt-4 border-t border-white/10 relative z-10">
+                <Award className="text-[#23D48E]" size={28} />
+                Cursos Extracurriculares
+              </h3>
+
+              <div className="grid sm:grid-cols-2 gap-4 relative z-10 text-sm">
+                <div className="bg-black/30 p-3.5 rounded-xl border border-white/10 hover:border-[#0AFF0E]/40 transition-colors">
+                  <span className="text-white font-medium block">Master Power BI</span>
+                  <span className="text-gray-300 text-xs">Udemy</span>
+                </div>
+                <div className="bg-black/30 p-3.5 rounded-xl border border-white/10 hover:border-[#0AFF0E]/40 transition-colors">
+                  <span className="text-white font-medium block">Especialista SQL</span>
+                  <span className="text-gray-300 text-xs">MySQL, PostgreSQL, Oracle — Udemy</span>
+                </div>
+                <div className="bg-black/30 p-3.5 rounded-xl border border-white/10 hover:border-[#0AFF0E]/40 transition-colors">
+                  <span className="text-white font-medium block">Python para Dados</span>
+                  <span className="text-gray-300 text-xs">Lógica & Programação — Udemy</span>
+                </div>
+                <div className="bg-black/30 p-3.5 rounded-xl border border-white/10 hover:border-[#0AFF0E]/40 transition-colors">
+                  <span className="text-white font-medium block">Full-Stack JavaScript</span>
+                  <span className="text-gray-300 text-xs">Rocketseat</span>
                 </div>
               </div>
             </motion.div>
@@ -108,13 +129,13 @@ const About: React.FC = () => {
               <motion.div 
                 key={idx}
                 variants={itemVariants}
-                className={`bg-white border border-gray-100 shadow-lg p-8 rounded-3xl transition-all duration-300 group cursor-pointer hover:shadow-xl hover:-translate-y-2`}
+                className={`bg-white border border-[#023344]/15 shadow-xl p-8 rounded-3xl transition-all duration-300 group cursor-pointer hover:border-[#23D48E] hover:-translate-y-2 ${card.bgHover}`}
               >
-                <div className="w-14 h-14 bg-gray-50 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 shadow-inner">
+                <div className="w-14 h-14 bg-[#023344] rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300 shadow-md">
                   {card.icon}
                 </div>
                 <h3 className="text-xl font-bold text-gray-900 mb-3 tracking-wide">{card.title}</h3>
-                <p className="text-gray-500 text-sm leading-relaxed font-light">{card.desc}</p>
+                <p className="text-gray-600 text-sm leading-relaxed font-normal">{card.desc}</p>
               </motion.div>
             ))}
           </div>

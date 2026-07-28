@@ -21,8 +21,8 @@ interface SkillsBackgroundProps {
 }
 
 const SkillsBackground: React.FC<SkillsBackgroundProps> = ({
-  colorNodes = "#03E5FB",
-  colorLines = "#E70149",
+  colorNodes = "#0AFF0E",
+  colorLines = "#23D48E",
   maxOpacityNodes = 0.35,
   maxOpacityLines = 0.20,
   density = 130,

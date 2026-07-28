@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.jhowtech.com.br/sitemap.xml
+Sitemap: https://miria-santos.vercel.app/sitemap.xml

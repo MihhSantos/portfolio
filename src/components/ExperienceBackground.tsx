@@ -16,8 +16,8 @@ interface AuroraBlob {
 }
 
 const colors = [
-  "#E70149", // Pink
-  "#03E5FB", // Cyan/Blue
+  "#0AFF0E", // Electric Green
+  "#23D48E", // Mint Green
 ];
 
 const ExperienceBackground: React.FC = () => {

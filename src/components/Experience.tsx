@@ -6,60 +6,38 @@ import ExperienceBackground from "./ExperienceBackground";
 const Experience: React.FC = () => {
   const experiences = [
     {
-      title: "Desenvolvedor Full Stack",
-      company: "Buildbox IT Solutions",
-      period: "Fevereiro 2026 - Atual",
-      location: "Remoto",
+      title: "Analista de Dados Jr I",
+      company: "Confiança Supermercados",
+      period: "Jan 2025 – Atual",
+      location: "Varejo",
       description: [
-        "Responsável por atualizar e implementar aplicativos mobile e aplicações backend (microserviços)",
-        "Tecnologias: React Native, Expo, Tamagui, Zustand, Node, NestJS, Firebase, Azure e SAP HANA",
+        "Desenvolvimento de dashboards executivos em Qlik Sense para acompanhamento de KPIs financeiros e operacionais do varejo.",
+        "Otimização de consultas SQL/MySQL para grandes volumes de dados, reduzindo tempo de resposta e aumentando confiabilidade dos relatórios.",
+        "Implementação de pipelines automatizados de extração e tratamento de dados, eliminando processos manuais recorrentes.",
+        "Análise de indicadores logísticos para identificação de gargalos e oportunidades de redução de custos.",
       ],
       current: true,
     },
     {
-      title: "Autônomo",
-      company: "Jhow Technology",
-      period: "Abril 2022 - Atual",
-      location: "Bauru, SP",
+      title: "Estagiária de Análise de Dados",
+      company: "Confiança Supermercados",
+      period: "2024 – 2025",
+      location: "Varejo",
       description: [
-        "Criei diversos WebApps, aplicativos, ERPs e páginas estáticas para diversos clientes, sendo o maior dele o Sebrae no projeto ALI Academy",
-        "Tecnologias: React, React Native, Next, Vite, Node, Python, FastAPI, GraphQL, Google Cloud, AWS, Vercel, Oracle DB e SQL Server",
-      ],
-      current: true,
-    },
-    {
-      title: "Desenvolvedor Full Stack",
-      company: "Odontologia Sin Fronteras Treinamentos",
-      period: "Julho 2023 - Dezembro 2025",
-      location: "Bauru, SP",
-      description: [
-        "Responsável por cuidar de todas a infraestrutura de software da empresa, desenvolvendo soluções internas para automatizar e simplificar processos",
-        "Criei diversos WebApps para os alunos da instituição, para diversas finalidades, fazendo com que a experiência dos usuários fosse imersivas e agradável",
-        "Tecnologias: React, React Native, Vue, Angular, Node, GraphQL, Laravel, RabbitMQ, Java, Spring, Google Cloud, PostgreSQL, Python, FastAPI,  Django, PostgreSQL e MongoDB",
+        "Extração e tratamento de dados em SQL e apoio na construção de dashboards em Qlik Sense.",
+        "Documentação de processos analíticos e mapeamento de fontes de dados corporativas.",
       ],
       current: false,
     },
     {
-      title: "Programador Web",
-      company: "Agência 7AB",
-      period: "Junho 2022 - Julho 2023",
-      location: "Bauru, SP",
+      title: "Estagiária de Análise de Dados",
+      company: "Unindo Logística",
+      period: "2022 – 2024",
+      location: "Logística",
       description: [
-        "Responsável pelo projeto que culminou na criação do app que é utilizado por toda instituição para envio de atividades acadêmicas",
-        "Desenvolvi diversas páginas web para lançamentos de produtos digitais",
-        "Tecnologias: React, React Native, Node, PHP, Laravel, Java, Spring, Wordpress, Google Cloud, Azure e  MySQL",
-      ],
-      current: false,
-    },
-    {
-      title: "Programador Mobile",
-      company: "Honorio Advocacia",
-      period: "Janeiro 2020 - Junho 2022",
-      location: "Bauru, SP",
-      description: [
-        "Responsável pelo projeto de ERP integrado a um app para auxiliar os clientes da empresa",
-        "Desenvolvi um início de app para a criação de uma rede de relacionamentos dos clientes para a Empresa",
-        "Tecnologias: React, React Native, Node, Java, Spring, AWS e PostgreSQL",
+        "Desenvolvimento de automações em Python para geração de relatórios gerenciais, reduzindo esforço operacional.",
+        "Análises estatísticas em R para identificação de padrões logísticos e performance de transporte.",
+        "Criação de dashboards em Power BI para monitoramento de OTIF, lead time e custos de frete.",
       ],
       current: false,
     },
@@ -74,7 +52,6 @@ const Experience: React.FC = () => {
       {/* Dynamic stage spotlight show background */}
       <ExperienceBackground />
 
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -85,16 +62,16 @@ const Experience: React.FC = () => {
         >
           <h2 className="text-4xl md:text-5xl font-black text-white mb-6 tracking-tight">
             Experiência{" "}
-            <span className="bg-gradient-to-r from-[#E70149] to-[#03E5FB] bg-clip-text text-transparent">
+            <span className="bg-gradient-to-r from-[#0AFF0E] to-[#23D48E] bg-clip-text text-transparent">
               Profissional
             </span>
           </h2>
-          <div className="w-24 h-1.5 bg-gradient-to-r from-[#E70149] to-[#03E5FB] mx-auto rounded-full decoration-glow"></div>
+          <div className="w-24 h-1.5 bg-gradient-to-r from-[#0AFF0E] to-[#23D48E] mx-auto rounded-full decoration-glow"></div>
         </motion.div>
 
         <div className="relative">
           {/* Timeline line */}
-          <div className="absolute left-4 md:left-1/2 transform md:-translate-x-px h-full w-1 bg-gradient-to-b from-[#E70149] to-[#03E5FB] opacity-30 rounded-full"></div>
+          <div className="absolute left-4 md:left-1/2 transform md:-translate-x-px h-full w-1 bg-gradient-to-b from-[#0AFF0E] to-[#23D48E] opacity-30 rounded-full"></div>
 
           <div className="space-y-16">
             {experiences.map((exp, index) => {
@@ -114,22 +91,22 @@ const Experience: React.FC = () => {
                   className={`relative flex items-center ${isEven ? "md:flex-row" : "md:flex-row-reverse"}`}
                 >
                   {/* Timeline dot */}
-                  <div className="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-5 h-5 bg-black rounded-full border-4 border-[#03E5FB] shadow-[0_0_15px_rgba(3,229,251,0.5)] z-20"></div>
+                  <div className="absolute left-4 md:left-1/2 transform -translate-x-1/2 w-5 h-5 bg-[#000000] rounded-full border-4 border-[#0AFF0E] shadow-[0_0_15px_rgba(10,255,14,0.6)] z-20"></div>
 
                   {/* Content */}
                   <div
                     className={`w-full min-w-0 ml-12 md:ml-0 md:w-1/2 ${isEven ? "md:pr-16 md:text-left" : "md:pl-16 md:text-left"}`}
                   >
-                    <div className="glass-card p-8 rounded-2xl hover:border-white/20 transition-all duration-300 group">
+                    <div className="glass-card p-8 rounded-2xl border border-[#0AFF0E]/20 hover:border-[#0AFF0E]/40 transition-all duration-300 group">
                       <div
                         className={`flex flex-wrap items-center gap-3 mb-4 justify-start`}
                       >
                         {exp.current && (
-                          <span className="bg-gradient-to-r from-[#E70149]/20 to-[#03E5FB]/20 border border-white/10 text-white text-xs px-3 py-1 rounded-full font-medium tracking-wide">
+                          <span className="bg-[#0AFF0E]/20 border border-[#0AFF0E]/40 text-[#0AFF0E] text-xs px-3 py-1 rounded-full font-bold tracking-wide">
                             Atual
                           </span>
                         )}
-                        <div className="flex items-center gap-2 text-[#03E5FB] bg-white/5 px-3 py-1 rounded-full backdrop-blur-sm border border-white/5">
+                        <div className="flex items-center gap-2 text-[#23D48E] bg-[#023344] px-3 py-1 rounded-full backdrop-blur-sm border border-[#0AFF0E]/20">
                           <Calendar size={14} />
                           <span className="text-sm font-medium">
                             {exp.period}
@@ -137,28 +114,28 @@ const Experience: React.FC = () => {
                         </div>
                       </div>
 
-                      <h3 className="text-2xl font-bold text-white mb-2 tracking-wide group-hover:text-[#03E5FB] transition-colors duration-300">
+                      <h3 className="text-2xl font-bold text-white mb-2 tracking-wide group-hover:text-[#0AFF0E] transition-colors duration-300">
                         {exp.title}
                       </h3>
 
                       <div
-                        className={`flex flex-wrap gap-4 mb-6 text-gray-400 justify-start`}
+                        className={`flex flex-wrap gap-4 mb-6 text-gray-300 justify-start`}
                       >
                         <div className="flex items-center gap-2 min-w-0">
                           <Building
                             size={16}
-                            className="text-[#E70149] shrink-0"
+                            className="text-[#0AFF0E] shrink-0"
                           />
-                          <span className="font-medium text-gray-300">
+                          <span className="font-semibold text-white">
                             {exp.company}
                           </span>
                         </div>
                         <div className="flex items-center gap-2 min-w-0">
                           <MapPin
                             size={16}
-                            className="text-[#E70149] shrink-0"
+                            className="text-[#23D48E] shrink-0"
                           />
-                          <span className="text-sm">
+                          <span className="text-sm text-gray-300">
                             {exp.location}
                           </span>
                         </div>
@@ -168,9 +145,9 @@ const Experience: React.FC = () => {
                         {exp.description.map((desc, descIndex) => (
                           <li
                             key={descIndex}
-                            className="text-gray-400 text-sm leading-relaxed flex gap-2 justify-start"
+                            className="text-gray-300 text-sm leading-relaxed flex gap-2 justify-start"
                           >
-                            <span className="text-[#03E5FB] mt-1 flex-shrink-0">
+                            <span className="text-[#0AFF0E] mt-1 flex-shrink-0">
                               •
                             </span>
                             <span className="text-left flex-1">{desc}</span>

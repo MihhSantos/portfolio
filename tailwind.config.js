@@ -8,11 +8,11 @@ export default {
       },
       colors: {
         background: '#000000',
-        surface: '#0a0a0a',
-        surfaceHighlight: '#1a1a1a',
+        surface: '#023344',
+        surfaceHighlight: '#034d66',
         primary: '#ffffff',
-        secondary: '#a1a1aa',
-        accent: '#ffffff',
+        secondary: '#23D48E',
+        accent: '#0AFF0E',
       },
       animation: {
         'fade-in': 'fadeIn 0.5s ease-out',
@@ -32,3 +32,4 @@ export default {
   },
   plugins: [],
 };
+
