@@ -13,17 +13,17 @@ const SplashScreen: React.FC<SplashScreenProps> = ({ onComplete }) => {
     // 2.0s: Fade out the SVG chip loader
     const loaderTimer = setTimeout(() => {
       setLoaderFading(true);
-    }, 2000);
+    }, 2450);
 
     // 2.4s: Mount and show the centered Hero-style Miriã Santos text
     const nameTimer = setTimeout(() => {
       setShowName(true);
-    }, 2400);
+    }, 2600);
 
     // 5.2s: Start screen fade-out
     const fadeTimer = setTimeout(() => {
       setIsFading(true);
-    }, 5200);
+    }, 5300);
 
     // 6.0s: Finish splash screen and reveal portfolio
     const completeTimer = setTimeout(() => {
